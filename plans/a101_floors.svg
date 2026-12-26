@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+
+  <style>
+    .bg { fill: #f8f6f0; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2.5; }
+    .inner-frame { fill: none; stroke: #64748b; stroke-width: 1; }
+    .title { font: 700 22px 'Helvetica Neue', Arial, sans-serif; fill: #0f172a; }
+    .sub { font: 500 12px 'Helvetica Neue', Arial, sans-serif; fill: #475569; }
+    .sec-title { font: 700 14px 'Helvetica Neue', Arial, sans-serif; fill: #0f172a; letter-spacing: 0.6px; }
+    .room-lbl { font: 700 11px 'Helvetica Neue', Arial, sans-serif; fill: #1e293b; text-anchor: middle; }
+    .room-dim { font: 500 9.5px 'Helvetica Neue', Arial, sans-serif; fill: #475569; text-anchor: middle; }
+    .dim-txt { font: 600 10px 'Helvetica Neue', Arial, sans-serif; fill: #0369a1; text-anchor: middle; }
+    .wall { fill: #1e293b; }
+    .wall-int { fill: #475569; }
+    .win { fill: #38bdf8; stroke: #0284c7; stroke-width: 1.5; }
+    .door { fill: none; stroke: #b45309; stroke-width: 1.5; }
+    .furn { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1; }
+    .deck { fill: #d6b892; stroke: #926c44; stroke-width: 1.2; }
+    .patio { fill: #cbd5e1; stroke: #64748b; stroke-width: 1.2; }
+    .grass { fill: #bbf7d0; stroke: #4ade80; stroke-width: 1; }
+    .garden { fill: #a16207; fill-opacity: 0.25; stroke: #854d0e; stroke-width: 1.2; }
+    .dim-line { stroke: #0284c7; stroke-width: 1; stroke-dasharray: 3,2; }
+    .note { font: 500 10.5px 'Helvetica Neue', Arial, sans-serif; fill: #334155; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1200" height="820"/>
+  <rect class="frame" x="18" y="18" width="1164" height="784"/>
+  <rect class="inner-frame" x="24" y="24" width="1152" height="772"/>
+  <!-- Title Block -->
+  <rect x="24" y="726" width="1152" height="70" fill="#eef2f6" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="24" y1="726" x2="1176" y2="726" stroke="#1e293b" stroke-width="2"/>
+  <line x1="880" y1="726" x2="880" y2="796" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1040" y1="726" x2="1040" y2="796" stroke="#1e293b" stroke-width="1.5"/>
+  <text class="title" x="44" y="756">2047 44TH AVE · SAN FRANCISCO, CA 94116</text>
+  <text class="sub" x="44" y="778">3 Bedrooms · 2 Full Bathrooms · Open Kitchen/Living · Lower Guest Suite & Kitchenette · APN 2164-006C · Built 1946 · RH-1 Outer Sunset</text>
+  <text class="sub" x="900" y="752">SCALE: AS NOTED</text>
+  <text class="sub" x="900" y="772">LOT: 25'-0" × 120'-0"</text>
+  <text class="sub" x="900" y="788">LIVING: ~1,595 SF</text>
+  <text class="title" x="1108" y="770" text-anchor="middle">A-101</text>
+  <text class="sec-title" x="44" y="54">UPPER (MAIN) LEVEL & LOWER (GROUND) LEVEL FLOOR PLANS</text>
+  <line x1="44" y1="62" x2="1156" y2="62" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- North Arrow -->
+  <g transform="translate(1130, 100)">
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    <polygon points="0,-16 -5,4 0,0 5,4" fill="#1e293b"/>
+    <text x="0" y="14" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">N</text>
+  </g>
+
+<text class="sec-title" x="70" y="105">UPPER / MAIN LEVEL (+9'-0" EL · ~1,000 SF)</text>
+<text class="sub" x="70" y="120">← WEST (OCEAN BEACH / GARDEN)          EAST (44TH AVE) →</text>
+<rect class="deck" x="-56.5" y="130.0" width="126.5" height="275.0" opacity="0.55"/>
+<text class="room-lbl" x="6.200000000000003" y="267.5">UPPER DECK</text>
+<text class="room-dim" x="6.200000000000003" y="284.0">11'-6" × 25'-0"</text>
+<polygon points="70.0,130.0 515.5,130.0 515.5,273.0 499.0,273.0 499.0,405.0 70.0,405.0" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+<line x1="207.5" y1="130.0" x2="207.5" y2="405.0" stroke="#475569" stroke-width="3"/>
+<line x1="70.0" y1="267.5" x2="207.5" y2="267.5" stroke="#475569" stroke-width="3"/>
+<rect x="207.5" y="130.0" width="66.0" height="93.5" fill="#e0f2fe" stroke="#475569" stroke-width="2.5"/>
+<rect x="273.5" y="130.0" width="110.0" height="71.5" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+<line x1="284.5" y1="130.0" x2="284.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="295.5" y1="130.0" x2="295.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="306.5" y1="130.0" x2="306.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="317.5" y1="130.0" x2="317.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="328.5" y1="130.0" x2="328.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="339.5" y1="130.0" x2="339.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="350.5" y1="130.0" x2="350.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="361.5" y1="130.0" x2="361.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<line x1="372.5" y1="130.0" x2="372.5" y2="201.5" stroke="#92400e" stroke-width="1"/>
+<rect class="furn" x="246.0" y="375.3" width="121.0" height="25.299999999999997"/>
+<rect class="furn" x="246.0" y="295.0" width="26.4" height="80.3"/>
+<rect class="furn" x="342.8" y="302.7" width="24.200000000000003" height="72.6"/>
+<rect x="301.0" y="146.5" width="55.0" height="38.5" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect x="224.0" y="152.0" width="33.0" height="33.0" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,3"/>
+<rect class="win" x="512.2" y="152.0" width="5" height="99.0"/>
+<rect class="win" x="495.70000000000005" y="300.5" width="5" height="66.0"/>
+<rect class="win" x="66.7" y="152.0" width="5" height="82.5"/>
+<rect class="win" x="66.7" y="295.0" width="5" height="82.5"/>
+<text class="room-lbl" x="138.2" y="196.0">PRIMARY BEDROOM</text>
+<text class="room-dim" x="138.2" y="208.0">12'-6" × 12'-0" · Ocean View</text>
+<text class="room-lbl" x="138.2" y="335.7">BEDROOM 2</text>
+<text class="room-dim" x="138.2" y="347.7">12'-6" × 12'-0" · Ocean View</text>
+<text class="room-lbl" x="240.5" y="177.3">BATH 1</text>
+<text class="room-dim" x="240.5" y="189.3">Remodeled</text>
+<text class="room-lbl" x="328.5" y="166.3">STAIRS DN</text>
+<text class="room-dim" x="328.5" y="178.3">Skylit</text>
+<text class="room-lbl" x="422.0" y="207.0">LIVING ROOM</text>
+<text class="room-dim" x="422.0" y="219.0">Bay Window · Fireplace</text>
+<text class="room-lbl" x="433.0" y="344.5">DINING</text>
+<text class="room-dim" x="433.0" y="356.5">Open Plan</text>
+<text class="room-lbl" x="306.5" y="342.3">KITCHEN</text>
+<text class="room-dim" x="306.5" y="354.3">Peninsula</text>
+<line class="dim-line" x1="70.0" y1="423.7" x2="515.5" y2="423.7"/>
+<text class="dim-txt" x="292.2" y="439.1">40'-6" DEPTH (INCL. FRONT BAY)</text>
+<text class="sec-title" x="665" y="105">LOWER / GROUND LEVEL (+0'-2" EL · ~595 SF SUITE + GARAGE)</text>
+<text class="sub" x="665" y="120">← WEST (LOWER PATIO &amp; BBQ)          EAST (44TH AVE) →</text>
+<rect class="patio" x="538.5" y="130.0" width="126.5" height="275.0" opacity="0.6"/>
+<text class="room-lbl" x="601.2" y="256.5">LOWER PATIO</text>
+<text class="room-dim" x="601.2" y="273.0">Built-In BBQ</text>
+<polygon points="665.0,130.0 1102.8,130.0 1102.8,273.0 1094.0,273.0 1094.0,405.0 665.0,405.0" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+<rect x="885.0" y="229.0" width="209.0" height="176.0" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+<rect x="885.0" y="130.0" width="217.8" height="99.0" fill="#fefce8" stroke="#475569" stroke-width="2.5"/>
+<rect x="819.0" y="130.0" width="66.0" height="121.0" fill="#ecfdf5" stroke="#475569" stroke-width="2"/>
+<rect x="819.0" y="306.0" width="66.0" height="99.0" fill="#e0f2fe" stroke="#475569" stroke-width="2.5"/>
+<rect fill="#92400e" x="1099.5" y="163.0" width="5" height="49.5"/>
+<rect fill="#78716c" x="1090.7" y="273.0" width="5" height="110.0"/>
+<rect class="win" x="661.7" y="179.5" width="5" height="88.0"/>
+<text class="room-lbl" x="742.0" y="240.0">GUEST SUITE / BED 3</text>
+<text class="room-dim" x="742.0" y="252.0">14'-0" × 16'-0" · Patio Access</text>
+<text class="room-lbl" x="852.0" y="190.5">KITCHENETTE</text>
+<text class="room-dim" x="852.0" y="202.5">6' × 11'</text>
+<text class="room-lbl" x="852.0" y="355.5">BATH 2</text>
+<text class="room-dim" x="852.0" y="367.5">Full Bath</text>
+<text class="room-lbl" x="995.0" y="179.5">ENTRY FOYER</text>
+<text class="room-dim" x="995.0" y="191.5">Stairs Up</text>
+<text class="room-lbl" x="989.5" y="317.0">1-CAR GARAGE</text>
+<text class="room-dim" x="989.5" y="329.0">19'-0" × 16'-0" · Laundry</text>
+<rect x="70" y="470" width="1060" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="sec-title" x="92" y="498">ARCHITECTURAL SUMMARY — 2047 44TH AVE (OUTER SUNSET)</text>
+<text class="note" x="92" y="526">• Parcel & Footprint: Verified against DataSF Parcel 2164-006C (25.0' × 120.2' = 2,996 SF) and SF LiDAR Building Footprint 201006.0135128.</text>
+<text class="note" x="92" y="554">• Building Envelope: 25'-0" wide × 40'-6" deep (incl. 1'-6" projecting NE front bay), 18'-9" median roof height, 20'-9" front bay piers.</text>
+<text class="note" x="92" y="582">• Upper Level (~1,000 SF): Open-plan Living/Dining/Kitchen with front bay window, remodeled skylit full bath, and 2 rear ocean-view bedrooms.</text>
+<text class="note" x="92" y="610">• Lower Level (~595 SF + Garage): Recessed stacked-stone front portico, 1-car garage w/ laundry, rear Guest Suite (3rd BR) w/ kitchenette & full bath.</text>
+<text class="note" x="92" y="638">• Three-Level Garden (~66 ft deep): Upper redwood deck off main floor, lower flagstone patio w/ built-in BBQ, middle deck, rear gazebo & veg/herb beds.</text></svg>
