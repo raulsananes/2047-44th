@@ -143,38 +143,38 @@
     <div id="pin-layer" class="hidden absolute inset-0 z-20 pointer-events-none overflow-hidden"></div>
 
 
-    <!-- Top HUD Bar: Menu Button (left) + Role Badge & Quick Controls (right) -->
+    <!-- Top HUD Bar -->
     <div class="absolute top-2.5 inset-x-2.5 sm:inset-x-3 z-40 pointer-events-none flex items-start justify-between gap-2">
-      <!-- Top-Left: Icon-only Menu Button & Windows 95-style Cascading Submenus -->
+      <!-- Top-Left: Windows 95 Cascading Menu -->
       <div id="menu-root" class="relative pointer-events-auto shrink-0">
         <button id="btn-main-menu" title="Menu" class="hud-text-btn text-[var(--foreground)] hover:opacity-80 transition flex items-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
 
-        <!-- Root Cascading Menu -->
         <div id="win95-menu" class="hidden absolute left-0 top-full mt-1.5 w95-menu">
         <!-- Design Options -->
         <div class="w95-item w95-parent">
           <span>Design</span><span>▶</span>
           <div class="w95-menu w95-sub">
-            <div class="w95-item" data-action="design" data-value="existing"><span class="w95-chk w-3 inline-block">✓</span> Existing (1946)</div>
+            <div class="w95-item" data-action="design" data-value="existing"><span class="w95-chk w-3 inline-block">✓</span> Existing (2020 Listing)</div>
             <div class="w95-item" data-action="design" data-value="roofDeck"><span class="w95-chk w-3 inline-block"></span> Option A · Ocean Roof Deck</div>
             <div class="w95-item" data-action="design" data-value="rearExp"><span class="w95-chk w-3 inline-block"></span> Option B · Rear Expansion</div>
             <div class="w95-sep"></div>
             <div class="w95-item" data-action="open-plan" data-value="p101_options">Conceptual Options Sheet...</div>
-            <div class="w95-item" data-action="permit-table">SF Permit Guide...</div>
+            <div class="w95-item" data-action="permit-table">SF Permit &amp; Parcel Info...</div>
           </div>
         </div>
 
-        <!-- Exterior & Full Lot Views -->
+        <!-- Exterior Views -->
         <div class="w95-item w95-parent">
           <span>Views</span><span>▶</span>
           <div class="w95-menu w95-sub">
             <div class="w95-item font-semibold" data-action="preset" data-value="lot">Full Lot (44th Ave + 3-Level Garden)</div>
             <div class="w95-sep"></div>
-            <div class="w95-item" data-action="preset" data-value="iso">3D Overview (SE)</div>
+            <div class="w95-item" data-action="preset" data-value="iso">3D Overview (SE Front)</div>
             <div class="w95-item" data-action="preset" data-value="front">44th Ave Street Front (East)</div>
             <div class="w95-item" data-action="preset" data-value="garden">3-Level Garden &amp; Decks (West)</div>
+            <div class="w95-item" data-action="preset" data-value="patio">Rear Patio &amp; Wrap-Around Bench</div>
             <div class="w95-item" data-action="preset" data-value="north">North Side</div>
             <div class="w95-item" data-action="preset" data-value="south">South Side</div>
             <div class="w95-item" data-action="preset" data-value="top">Top Roof &amp; Lot Plan</div>
@@ -185,13 +185,16 @@
         <div class="w95-item w95-parent">
           <span>Inside Rooms</span><span>▶</span>
           <div class="w95-menu w95-sub">
-            <div class="w95-item" data-action="room" data-value="foyer">Entry Foyer &amp; Stairs</div>
-            <div class="w95-item" data-action="room" data-value="living">Living &amp; Dining (Upper)</div>
-            <div class="w95-item" data-action="room" data-value="kitchen">Open Kitchen (Upper)</div>
-            <div class="w95-item" data-action="room" data-value="primary">Primary Bedroom (Ocean View)</div>
-            <div class="w95-item" data-action="room" data-value="bed2">Bedroom 2 (Ocean View)</div>
+            <div class="w95-item" data-action="room" data-value="foyer">Entry Foyer (1st Floor)</div>
+            <div class="w95-item" data-action="room" data-value="living">Living Room (2nd Floor)</div>
+            <div class="w95-item" data-action="room" data-value="kitchen">Navy &amp; Granite Kitchen (2nd Floor)</div>
+            <div class="w95-item" data-action="room" data-value="dining">Dining Area (2nd Floor)</div>
+            <div class="w95-item" data-action="room" data-value="primary">Primary Bedroom — SW (Ocean View)</div>
+            <div class="w95-item" data-action="room" data-value="bed2">Bedroom 2 — NW (Upper Deck Access)</div>
+            <div class="w95-item" data-action="room" data-value="bathUp">Remodeled Bath (2nd Floor)</div>
             <div class="w95-sep"></div>
-            <div class="w95-item" data-action="room" data-value="guest">Lower Guest Suite &amp; Kitchenette</div>
+            <div class="w95-item" data-action="room" data-value="guest">Lower Guest Suite / Family Room</div>
+            <div class="w95-item" data-action="room" data-value="kitchenette">Lower Kitchenette &amp; Bath</div>
             <div class="w95-item" data-action="room" data-value="garage">1-Car Garage &amp; Laundry</div>
           </div>
         </div>
@@ -207,26 +210,33 @@
           </div>
         </div>
 
-        <!-- Architectural Plans Submenu -->
+        <!-- Plans Submenu -->
         <div class="w95-item w95-parent">
           <span>Plans</span><span>▶</span>
           <div class="w95-menu w95-sub">
-            <div class="w95-item font-semibold" data-action="open-plan" data-value="a101_floors">A-101 · Upper &amp; Lower Floor Plans</div>
+            <div class="w95-item font-semibold" data-action="open-plan" data-value="official_floor_plan">Official 2020 Listing Floor Plan (625 + 975 SF)</div>
+            <div class="w95-item" data-action="open-plan" data-value="aerial_ocean">Aerial Drone Photo — Ocean Beach View</div>
+            <div class="w95-sep"></div>
+            <div class="w95-item" data-action="open-plan" data-value="a101_floors">A-101 · Architectural Floor Plans</div>
             <div class="w95-item" data-action="open-plan" data-value="c101_site">C-101 · Site Parcel &amp; 3-Level Garden</div>
             <div class="w95-item" data-action="open-plan" data-value="a201_elevations">A-201 · Exterior Elevations (E/W)</div>
             <div class="w95-item" data-action="open-plan" data-value="p101_options">P-101 · Roof Deck &amp; Rear Expansion</div>
             <div class="w95-sep"></div>
-            <div class="w95-item" data-action="all-plans">Browse All Plans (4)...</div>
+            <div class="w95-item" data-action="all-plans">Browse All Plans &amp; Media (6)...</div>
           </div>
         </div>
 
         <!-- Scene Options -->
         <div class="w95-item w95-parent">
           <span>Options</span><span>▶</span>
-          <div class="w95-menu w95-sub" style="min-width: 215px;">
+          <div class="w95-menu w95-sub" style="min-width: 225px;">
             <label class="w95-item" style="justify-content: flex-start;">
               <input id="toggle-roof" type="checkbox" />
               <span>Lift Roof</span>
+            </label>
+            <label class="w95-item" style="justify-content: flex-start;">
+              <input id="toggle-furniture" type="checkbox" checked />
+              <span>Show Listing Furniture</span>
             </label>
             <label class="w95-item" style="justify-content: flex-start;">
               <input id="toggle-neighbors" type="checkbox" checked />
@@ -243,7 +253,7 @@
         <div class="w95-sep"></div>
         <div class="w95-item" data-action="permit-table">SF Permit &amp; Parcel Info...</div>
 
-        <!-- Editor-only Feedback & Google Sheet Change Log Tools (hidden for Guests) -->
+        <!-- Editor Change Log -->
         <div id="w95-editor-section" class="hidden">
           <div class="w95-sep"></div>
           <div class="w95-item w95-parent">
@@ -260,7 +270,6 @@
           </div>
         </div>
 
-        <!-- Very Last Menu Item: Editor Access -->
         <div class="w95-sep"></div>
         <div class="w95-item" data-action="editor-access" id="w95-switch-user-item">
           <span id="w95-switch-label">Editor Access (Raul / Ty / Marina)...</span>
@@ -268,10 +277,11 @@
         </div>
       </div>
 
-      <!-- Top-Right: Role badge, Outside/Inside toggle, Neighbors toggle, Design cycle, Reload, Fullscreen -->
+      <!-- Top-Right Quick Controls -->
       <div class="pointer-events-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5 sm:gap-3 text-[11px] sm:text-xs font-semibold text-[var(--foreground)]">
         <button id="hud-role-btn" class="hidden hud-text-btn hover:opacity-80 transition text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded bg-black/35 border border-white/15 shrink-0" title="Active Role">Role</button>
         <button id="view-toggle" class="hud-text-btn hover:opacity-80 transition">Outside</button>
+        <button id="btn-furniture-toggle" class="hud-text-btn hover:opacity-80 transition" style="color:#93c5fd;" title="Include or Exclude Staged 2020 Listing Furniture">Furniture ✓</button>
         <button id="btn-neighbors-toggle" class="hud-text-btn hover:opacity-80 transition" style="color:#93c5fd;" title="Toggle 2043 &amp; 2051 44th Ave Context Neighbors">Neighbors ✓</button>
         <button id="btn-design-toggle" class="hud-text-btn hover:opacity-80 transition" title="Click to cycle Existing / Roof Deck / Rear Expansion">Existing</button>
         <button id="btn-reload" title="Reload Latest Version" class="hud-text-btn hover:opacity-80 transition flex items-center">
@@ -395,7 +405,7 @@
         <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
           <div>
             <div class="text-sm font-semibold text-[var(--foreground)]">2047 44th Ave — Parcel &amp; Design Options Guide</div>
-            <div class="text-[11px] text-[var(--muted-foreground)]">APN 2164-006C · Outer Sunset, San Francisco · RH-1 · 2,996 SF Lot · Built 1946</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">APN 2164-006C · Outer Sunset, San Francisco · RH-1 · 2,996 SF Lot · SFAR MLS #508537 (2020)</div>
           </div>
           <button id="permit-close-btn" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium hover:opacity-85 transition">✕ Close</button>
         </div>
@@ -411,10 +421,10 @@
             </thead>
             <tbody class="divide-y divide-[var(--border)]/50 text-[var(--foreground)]">
               <tr>
-                <td class="py-2.5 pr-3 font-semibold whitespace-nowrap">Existing (1946)</td>
-                <td class="py-2.5 pr-3">3BR / 2BA (~1,595 SF): Open upper living/dining/kitchen, 2 ocean-view bedrooms, lower guest suite w/ kitchenette, 1-car garage, 3-level garden</td>
-                <td class="py-2.5 pr-3 text-emerald-400 font-medium">As-Built Baseline</td>
-                <td class="py-2.5 text-[var(--muted-foreground)]">Footprint &amp; height matched to DataSF Parcel 2164-006C &amp; SF LiDAR (25' × 40.5', 20.2' max)</td>
+                <td class="py-2.5 pr-3 font-semibold whitespace-nowrap">Existing (2020 Listing)</td>
+                <td class="py-2.5 pr-3">3BR / 2BA (1,600 SF: 1st Flr 625 SF + 2nd Flr 975 SF): Crisp white/black front facade, sage-gray rear siding, navy &amp; granite kitchen, 2 ocean-view bedrooms, lower guest suite &amp; kitchenette, 1-car garage, 3-level garden</td>
+                <td class="py-2.5 pr-3 text-emerald-400 font-medium">As-Built (MLS #508537)</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">Matched to official 2020 scaled floor plan, 31 MLS photos, DataSF Parcel 2164-006C &amp; SF LiDAR</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-3 font-semibold whitespace-nowrap">Option A · Roof Deck</td>
@@ -424,15 +434,9 @@
               </tr>
               <tr>
                 <td class="py-2.5 pr-3 font-semibold whitespace-nowrap">Option B · Rear Expansion</td>
-                <td class="py-2.5 pr-3">Extends upper floor 8' west over lower patio (+200 SF) with floor-to-ceiling ocean-view sliders &amp; cantilevered deck</td>
+                <td class="py-2.5 pr-3">Extends 2nd floor 8' west over lower deck (+200 SF) with floor-to-ceiling ocean-view sliders &amp; cantilevered deck</td>
                 <td class="py-2.5 pr-3 text-violet-400 font-medium">Site Permit + Section 311 Notice</td>
                 <td class="py-2.5 text-[var(--muted-foreground)]">Preserves 45% RH-1 rear yard requirement (lot is 120' deep)</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 pr-3 font-semibold whitespace-nowrap">3-Level Garden</td>
-                <td class="py-2.5 pr-3">66' deep west-facing terraced garden: Upper Deck, Lower Patio w/ Built-in BBQ, Middle Deck, Gazebo &amp; Veg/Herb Beds</td>
-                <td class="py-2.5 pr-3 text-cyan-400 font-medium">Existing Outdoor Landscape</td>
-                <td class="py-2.5 text-[var(--muted-foreground)]">Full 25' × 120' parcel modeled with flanking neighbors 2043 &amp; 2051 44th Ave</td>
               </tr>
             </tbody>
           </table>
@@ -445,7 +449,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden">
         <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] shrink-0 gap-2">
           <div class="min-w-0">
-            <div class="text-sm font-semibold text-[var(--foreground)] truncate" id="plan-viewer-title">2047 44th Ave Plans (4)</div>
+            <div class="text-sm font-semibold text-[var(--foreground)] truncate" id="plan-viewer-title">2047 44th Ave Plans &amp; Media (6)</div>
             <div class="text-[11px] text-[var(--muted-foreground)] truncate" id="plan-viewer-sub">Select a sheet to inspect</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0 text-xs">
@@ -459,7 +463,7 @@
             <button id="plan-close-btn" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-85 transition">✕ Close</button>
           </div>
         </div>
-        <div id="plans-list-view" class="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start"></div>
+        <div id="plans-list-view" class="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 content-start"></div>
         <div id="plan-single-view" class="hidden flex-1 relative overflow-hidden bg-neutral-900 touch-none cursor-grab">
           <img id="plan-single-img" alt="Architectural plan" draggable="false" class="absolute top-1/2 left-1/2 max-w-none select-none" style="transform-origin: center center;" />
           <button id="plan-prev-btn" title="Previous Plan" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white border border-white/20 flex items-center justify-center text-xl font-bold shadow-lg transition">‹</button>
@@ -923,62 +927,115 @@
       }, 256);
 
 
-      // Additional 2047 44th Ave Procedural Textures (Clapboard Siding, Stacked Stone, Terracotta Tile)
-      const texClapboard = createProceduralTexture((ctx, s) => {
-        ctx.fillStyle = '#9c8b68';
+      // 2020 Listing Procedural Textures: Crisp White Clapboard Front, Sage-Gray Rear Siding,
+      // Black Barrel-Tile Parapet Crest, Warm Golden Granite Kitchen Counter/Backsplash, Terracotta Pavers
+      const texWhiteClapboard = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#eff1ef';
         ctx.fillRect(0, 0, s, s);
         const rows = 18;
         const rh = s / rows;
         for (let i = 0; i < rows; i++) {
           const y = i * rh;
-          const v = (Math.sin(i * 17.3) * 0.5 + 0.5) * 10 - 5;
-          ctx.fillStyle = `rgb(${156 + v}, ${139 + v}, ${104 + v})`;
+          const v = (Math.sin(i * 13.7) * 0.5 + 0.5) * 4 - 2;
+          ctx.fillStyle = `rgb(${238 + v}, ${240 + v}, ${239 + v})`;
           ctx.fillRect(0, y, s, rh - 2);
-          ctx.fillStyle = 'rgba(45, 36, 22, 0.42)';
-          ctx.fillRect(0, y + rh - 2.5, s, 2.5);
-          ctx.fillStyle = 'rgba(255, 248, 228, 0.14)';
+          ctx.fillStyle = 'rgba(70, 78, 86, 0.28)';
+          ctx.fillRect(0, y + rh - 2.2, s, 2.2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
           ctx.fillRect(0, y, s, 1.5);
         }
       }, 512);
 
-      const texStackedStone = createProceduralTexture((ctx, s) => {
-        ctx.fillStyle = '#75675a';
+      const texSageClapboard = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#bcc3bc';
         ctx.fillRect(0, 0, s, s);
-        const rows = 20;
+        const rows = 18;
         const rh = s / rows;
-        const palette = ['#8f7d6c', '#a38f7b', '#7a6c5e', '#b39e88', '#6b5e52', '#9c846f'];
+        for (let i = 0; i < rows; i++) {
+          const y = i * rh;
+          const v = (Math.sin(i * 11.3) * 0.5 + 0.5) * 6 - 3;
+          ctx.fillStyle = `rgb(${186 + v}, ${194 + v}, ${186 + v})`;
+          ctx.fillRect(0, y, s, rh - 2);
+          ctx.fillStyle = 'rgba(42, 52, 46, 0.30)';
+          ctx.fillRect(0, y + rh - 2.2, s, 2.2);
+        }
+      }, 512);
+
+      const texWhiteStone = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#e7e9e7';
+        ctx.fillRect(0, 0, s, s);
+        const rows = 20, rh = s / rows;
         for (let r = 0; r < rows; r++) {
-          let x = (r % 2) * -32;
-          let idx = r * 7;
+          let x = (r % 2) * -32, idx = r * 7;
           while (x < s) {
             const w = 48 + ((idx * 37) % 58);
-            ctx.fillStyle = palette[idx % palette.length];
+            const c = 232 + ((idx * 13) % 14);
+            ctx.fillStyle = `rgb(${c},${c+1},${c})`;
             ctx.fillRect(x + 1, r * rh + 1, w - 2, rh - 2);
-            ctx.strokeStyle = 'rgba(30,24,18,0.45)';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(110,115,120,0.32)';
+            ctx.lineWidth = 1.2;
             ctx.strokeRect(x + 1, r * rh + 1, w - 2, rh - 2);
-            x += w;
-            idx++;
+            x += w; idx++;
           }
         }
       }, 512);
 
-      const texTerracotta = createProceduralTexture((ctx, s) => {
-        ctx.fillStyle = '#b95432';
+      const texBlackTile = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#1b1e23';
         ctx.fillRect(0, 0, s, s);
-        const cols = 14;
-        const cw = s / cols;
+        const cols = 14, cw = s / cols;
         for (let c = 0; c < cols; c++) {
           const g = ctx.createLinearGradient(c * cw, 0, (c + 1) * cw, 0);
-          g.addColorStop(0, '#7c321a');
-          g.addColorStop(0.35, '#d16842');
-          g.addColorStop(0.65, '#c25733');
-          g.addColorStop(1, '#6e2a14');
+          g.addColorStop(0, '#0c0e11');
+          g.addColorStop(0.38, '#383e47');
+          g.addColorStop(0.65, '#22262c');
+          g.addColorStop(1, '#090b0e');
           ctx.fillStyle = g;
           ctx.fillRect(c * cw, 0, cw, s);
         }
-        ctx.fillStyle = 'rgba(40, 15, 6, 0.35)';
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
         for (let y = 0; y < s; y += s / 3) ctx.fillRect(0, y, s, 4);
+      }, 512);
+
+      const texGoldGranite = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#b98e55';
+        ctx.fillRect(0, 0, s, s);
+        const pal = ['#cfa86e', '#9c7240', '#dfbe88', '#6f4f2b', '#c6995b', '#e7d2aa'];
+        for (let i = 0; i < 1600; i++) {
+          const x = (i * 97) % s, y = (i * 193) % s;
+          const rw = 4 + (i % 16), rh = 3 + ((i * 7) % 10);
+          ctx.fillStyle = pal[i % pal.length];
+          ctx.globalAlpha = 0.45;
+          ctx.fillRect(x, y, rw, rh);
+        }
+        ctx.globalAlpha = 1.0;
+      }, 256);
+
+      const texPavers = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#b98f74';
+        ctx.fillRect(0, 0, s, s);
+        const n = 8, sz = s / n;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const v = ((r * 13 + c * 29) % 18) - 9;
+          ctx.fillStyle = `rgb(${182 + v}, ${138 + v}, ${110 + v})`;
+          ctx.fillRect(c * sz + 2, r * sz + 2, sz - 4, sz - 4);
+          ctx.strokeStyle = 'rgba(72, 52, 40, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(c * sz + 2, r * sz + 2, sz - 4, sz - 4);
+        }
+      }, 512);
+
+      const texHoneyOak = createProceduralTexture((ctx, s) => {
+        ctx.fillStyle = '#c9985e';
+        ctx.fillRect(0, 0, s, s);
+        const planks = 14, ph = s / planks;
+        for (let i = 0; i < planks; i++) {
+          const v = ((i * 19) % 18) - 9;
+          ctx.fillStyle = `rgb(${202 + v}, ${152 + v}, ${92 + v})`;
+          ctx.fillRect(0, i * ph, s, ph - 1.5);
+          ctx.fillStyle = 'rgba(95, 62, 28, 0.35)';
+          ctx.fillRect(0, (i + 1) * ph - 1.5, s, 1.5);
+        }
       }, 512);
       // =========================================================================
       // 3. MESH BUILDER (Organized into Draw Batches by Material & Layer)
@@ -1007,18 +1064,33 @@
         return b;
       }
 
-      const bShingleExt = createBatch('extWall', [0.97, 0.95, 0.91], texClapboard);
-      const bStoneFront = createBatch('stoneFront', [0.96, 0.93, 0.90], texStackedStone);
-      const bTerracotta = createBatch('terracotta', [0.98, 0.94, 0.90], texTerracotta);
-      const bWhiteTrim  = createBatch('whiteTrim',  [0.97, 0.97, 0.96], null, { minLight: 0.72 });
-      const bMahogany   = createBatch('mahogany',   [0.54, 0.25, 0.14], texDoor, { minLight: 0.55 });
-      const bGarageDoor = createBatch('garageDoor', [0.85, 0.81, 0.73], null, { minLight: 0.60 });
-      const bFoliage    = createBatch('foliage',    [0.24, 0.44, 0.22], null, { minLight: 0.45 });
-      const bSoil       = createBatch('soil',       [0.36, 0.26, 0.18], null);
+      const bShingleExt = createBatch('extWall',    [0.98, 0.98, 0.97], texWhiteClapboard, { minLight: 0.55 });
+      const bRearSiding = createBatch('rearSiding', [0.96, 0.98, 0.96], texSageClapboard,  { minLight: 0.48 });
+      const bWhiteStone = createBatch('whiteStone', [0.97, 0.97, 0.96], texWhiteStone,     { minLight: 0.52 });
+      const bBlackTile  = createBatch('blackTile',  [0.95, 0.96, 0.98], texBlackTile);
+      const bBlackTrim  = createBatch('blackTrim',  [0.11, 0.12, 0.14], null);
+      const bWhiteTrim  = createBatch('whiteTrim',  [0.98, 0.98, 0.97], null, { minLight: 0.74 });
+      const bNavyCab    = createBatch('navyCab',    [0.16, 0.26, 0.37], null, { minLight: 0.42 });
+      const bGranite    = createBatch('granite',    [0.98, 0.94, 0.88], texGoldGranite,    { minLight: 0.58 });
+      const bButcher    = createBatch('butcher',    [0.85, 0.69, 0.46], texHoneyOak,       { minLight: 0.58 });
+      const bHoneyFloor = createBatch('honeyFloor', [0.98, 0.95, 0.90], texHoneyOak,       { minLight: 0.56 });
+      const bDriftFloor = createBatch('driftFloor', [0.80, 0.75, 0.68], texFloor,          { minLight: 0.58 });
+      const bFoyerTile  = createBatch('foyerTile',  [0.86, 0.80, 0.72], texPlaster,        { minLight: 0.65 });
+      const bBrass      = createBatch('brass',      [0.84, 0.69, 0.34], null, { minLight: 0.60 });
+      const bStainless  = createBatch('stainless',  [0.78, 0.80, 0.83], null, { minLight: 0.58 });
+      const bNavyFabric = createBatch('navyFabric', [0.16, 0.25, 0.38], null, { minLight: 0.40 });
+      const bCharcoal   = createBatch('charcoal',   [0.32, 0.34, 0.36], null, { minLight: 0.42 });
+      const bCreamUph   = createBatch('creamUph',   [0.93, 0.91, 0.87], null, { minLight: 0.65 });
+      const bRug        = createBatch('rug',        [0.82, 0.80, 0.77], texPlaster,        { minLight: 0.65 });
+      const bTeal       = createBatch('teal',       [0.24, 0.56, 0.60], null, { minLight: 0.50 });
+      const bShadeSail  = createBatch('shadeSail',  [0.84, 0.34, 0.16], null, { minLight: 0.58 });
+      const bPavers     = createBatch('pavers',     [0.95, 0.90, 0.85], texPavers,         { minLight: 0.48 });
+      const bFoliage    = createBatch('foliage',    [0.26, 0.46, 0.24], null, { minLight: 0.45 });
+      const bSoil       = createBatch('soil',       [0.34, 0.25, 0.18], null);
       const bAsphalt    = createBatch('asphalt',    [0.26, 0.28, 0.31], null);
-      const bNeighborN  = createBatch('neighborN',  [0.82, 0.78, 0.70], texPlaster, { alpha: 0.82 });
-      const bNeighborS  = createBatch('neighborS',  [0.86, 0.82, 0.72], texPlaster, { alpha: 0.82 });
-      const bNeighborRf = createBatch('neighborRf', [0.62, 0.60, 0.56], texRoof, { alpha: 0.82 });
+      const bNeighborN  = createBatch('neighborN',  [0.83, 0.79, 0.72], texPlaster, { alpha: 0.82 });
+      const bNeighborS  = createBatch('neighborS',  [0.87, 0.83, 0.74], texPlaster, { alpha: 0.82 });
+      const bNeighborRf = createBatch('neighborRf', [0.60, 0.58, 0.54], texRoof,    { alpha: 0.82 });
       const bOceanGlass = createBatch('oceanGlass', [0.32, 0.58, 0.76], null, { alpha: 0.34, isGlass: true });
       const bShingleOld = createBatch('oldWall', [0.91, 0.88, 0.83], texShingle);
       const bRoof       = createBatch('roof',    [0.80, 0.83, 0.87], texRoof, { isRoof: true });
@@ -1084,6 +1156,7 @@
       let activeRot = null;
       const showFullLot = true;
       let showNeighbors = true;
+      let showFurniture = true;
 
       function getDoorT(code, now = performance.now()) {
         const a = doorAnims.get(code);
@@ -1361,13 +1434,15 @@
           const ft = 0.22;
           const mt = 0.11;
           if (h.type === 'window') {
+            const wfB = h.frameBatch || bWhiteTrim;
+            const wmB = h.mullionBatch || bWhiteTrim;
             const vBar = h.mullionH != null ? h.v0 + (h.v1 - h.v0) * h.mullionH : null;
             const uMid = (h.u0 + h.u1) * 0.5;
             if (axis === 'Z') {
-              addBox(bWhiteTrim, h.u0, h.v0, z0 - 0.06, h.u1, h.v0 + ft, z1 + 0.06, 4, true);
-              addBox(bWhiteTrim, h.u0, h.v1 - ft, z0 - 0.06, h.u1, h.v1, z1 + 0.06, 4, true);
-              addBox(bWhiteTrim, h.u0, h.v0, z0 - 0.06, h.u0 + ft, h.v1, z1 + 0.06, 4, true);
-              addBox(bWhiteTrim, h.u1 - ft, h.v0, z0 - 0.06, h.u1, h.v1, z1 + 0.06, 4, true);
+              addBox(wfB, h.u0, h.v0, z0 - 0.06, h.u1, h.v0 + ft, z1 + 0.06, 4, true);
+              addBox(wfB, h.u0, h.v1 - ft, z0 - 0.06, h.u1, h.v1, z1 + 0.06, 4, true);
+              addBox(wfB, h.u0, h.v0, z0 - 0.06, h.u0 + ft, h.v1, z1 + 0.06, 4, true);
+              addBox(wfB, h.u1 - ft, h.v0, z0 - 0.06, h.u1, h.v1, z1 + 0.06, 4, true);
               if (h.mullionV) {
                 addBox(bBlack, uMid - mt * 0.5, h.v0 + ft, mid - 0.09, uMid + mt * 0.5, h.v1 - ft, mid + 0.09, 4, false);
               }
@@ -1377,15 +1452,15 @@
               addQuad(bGlass, [h.u0 + ft, h.v0 + ft, mid], [h.u1 - ft, h.v0 + ft, mid], [h.u1 - ft, h.v1 - ft, mid], [h.u0 + ft, h.v1 - ft, mid], 4, false);
               addQuad(bGlass, [h.u1 - ft, h.v0 + ft, mid], [h.u0 + ft, h.v0 + ft, mid], [h.u0 + ft, h.v1 - ft, mid], [h.u1 - ft, h.v1 - ft, mid], 4, false);
             } else {
-              addBox(bWhiteTrim, z0 - 0.06, h.v0, h.u0, z1 + 0.06, h.v0 + ft, h.u1, 4, true);
-              addBox(bWhiteTrim, z0 - 0.06, h.v1 - ft, h.u0, z1 + 0.06, h.v1, h.u1, 4, true);
-              addBox(bWhiteTrim, z0 - 0.06, h.v0, h.u0, z1 + 0.06, h.v1, h.u0 + ft, 4, true);
+              addBox(wfB, z0 - 0.06, h.v0, h.u0, z1 + 0.06, h.v0 + ft, h.u1, 4, true);
+              addBox(wfB, z0 - 0.06, h.v1 - ft, h.u0, z1 + 0.06, h.v1, h.u1, 4, true);
+              addBox(wfB, z0 - 0.06, h.v0, h.u0, z1 + 0.06, h.v1, h.u0 + ft, 4, true);
               addBox(bTrim, z0 - 0.06, h.v0, h.u1 - ft, z1 + 0.06, h.v1, h.u1, 4, true);
               if (h.mullionV) {
-                addBox(bBlack, mid - 0.09, h.v0 + ft, uMid - mt * 0.5, mid + 0.09, h.v1 - ft, uMid + mt * 0.5, 4, false);
+                addBox(wmB, mid - 0.09, h.v0 + ft, uMid - mt * 0.5, mid + 0.09, h.v1 - ft, uMid + mt * 0.5, 4, false);
               }
               if (vBar !== null) {
-                addBox(bBlack, mid - 0.09, vBar - mt * 0.5, h.u0 + ft, mid + 0.09, vBar + mt * 0.5, h.u1 - ft, 4, false);
+                addBox(wmB, mid - 0.09, vBar - mt * 0.5, h.u0 + ft, mid + 0.09, vBar + mt * 0.5, h.u1 - ft, 4, false);
               }
               addQuad(bGlass, [mid, h.v0 + ft, h.u0 + ft], [mid, h.v0 + ft, h.u1 - ft], [mid, h.v1 - ft, h.u1 - ft], [mid, h.v1 - ft, h.u0 + ft], 4, false);
               addQuad(bGlass, [mid, h.v0 + ft, h.u1 - ft], [mid, h.v0 + ft, h.u0 + ft], [mid, h.v1 - ft, h.u0 + ft], [mid, h.v1 - ft, h.u1 - ft], 4, false);
@@ -1630,7 +1705,7 @@
       }
 
       // =========================================================================
-      // 4. BUILD 2047 44TH AVE (OUTER SUNSET, SAN FRANCISCO)
+      // 4. BUILD 115 PEPPER AVE (EXTERIOR + INTERIOR FROM PERMIT 77-260 + REMODEL)
       // =========================================================================
       // Coordinates in feet: +X East, -X West, +Y Up, +Z South, -Z North
       // Lower floor y = 3.6, Entry/Living floor y = 9.0, Master floor y = 12.6
@@ -1642,23 +1717,21 @@
 
 
       // =========================================================================
-      // 4. BUILD 2047 44TH AVE, SAN FRANCISCO, CA 94116 (OUTER SUNSET · 1946)
+      // 4. BUILD 2047 44TH AVE (EXACT 2020 MLS #508537 FLOOR PLAN, COLORS & FURNITURE)
       // =========================================================================
-      // Coordinates in feet: +X East (44th Ave), -X West (Garden / Ocean Beach), +Y Up, +Z South (2051), -Z North (2043)
-      // Verified against DataSF Parcel 2164-006C (25.0' x 120.2') & SF LiDAR 201006.0135128 (40.5' deep, 20.2' max H)
+      // Coordinates in feet:
+      //   +X = East (44th Ave street front), -X = West (3-Level Garden & Ocean Beach)
+      //   +Y = Up (0 = driveway/curb, 0.2 = 1st floor, 9.0 = 2nd floor, 18.7 = flat roof)
+      //   +Z = South (2051 44th Ave — Garage / Dining / Kitchen / Bath / Primary Bed side)
+      //   -Z = North (2043 44th Ave — Foyer / Stairs / Living / Bed 2 / Guest Suite / Upper Deck side)
       function buildHouse(designMode = 'existing') {
         const isRoofDeck = designMode === 'roofDeck';
         const isRearExp  = designMode === 'rearExp';
 
-        // Reset batches, lines, and pickable registry for clean rebuild
-        for (const b of batches) {
-          b.pos.length = 0; b.norm.length = 0; b.uv.length = 0;
-        }
+        for (const b of batches) { b.pos.length = 0; b.norm.length = 0; b.uv.length = 0; }
         lineVerts.length = 0;
         lineVertsRoof.length = 0;
-        for (const p of pickables) {
-          if (p.bufHighlight) gl.deleteBuffer(p.bufHighlight);
-        }
+        for (const p of pickables) { if (p.bufHighlight) gl.deleteBuffer(p.bufHighlight); }
         for (const d of doorObjects) {
           for (const sb of d.subBatches) {
             if (sb.bufPos) gl.deleteBuffer(sb.bufPos);
@@ -1677,493 +1750,552 @@
         selectedPart = null;
         setRotY(0, 0, 0);
 
-        const yLo = 0.2;    // Lower floor elevation (Garage & Guest Suite)
-        const yUp = 9.0;    // Upper / Main floor elevation
-        const yCeil = 18.0; // Upper ceiling
-        const yRoof = 18.7; // Flat membrane roof top (LiDAR median = 571cm = 18.73ft)
-        const rearX = isRearExp ? -8.0 : 0.0; // Rear wall X (expands 8 ft west in Option B)
+        const yLo = 0.2;
+        const yUp = 9.0;
+        const yCeil = 18.0;
+        const yRoof = 18.7;
+        const rearX = isRearExp ? -8.0 : 0.0;
 
         // ---------------------------------------------------------------------
-        // A. PARCEL GROUND, 44TH AVE STREET, SIDEWALK & FRONT DRIVEWAY
+        // A. SITE, 44TH AVE STREET, SIDEWALK, DRIVEWAY & STREET TREE PLANTER
         // ---------------------------------------------------------------------
         setPart('SITE-LOT', '2047 44th Ave Parcel (25\' × 120\' · 2,996 SF)', { isGround: true });
-        addBox(bConcrete, 39.0, -0.35, -12.5, 54.0, 0.02, 12.5, 8.0, true); // Driveway + sidewalk
-        // Sidewalk expansion joints
+        addBox(bConcrete, 39.0, -0.35, -12.5, 54.0, 0.02, 12.5, 8.0, true);
         addEdge([49.0, 0.04, -12.5], [49.0, 0.04, 12.5]);
         addEdge([54.0, 0.04, -12.5], [54.0, 0.04, 12.5]);
-        // Curb & 44th Ave street asphalt (+X = East)
         setPart('SITE-STREET', '44th Avenue (Outer Sunset)', { isGround: true });
         addBox(bConcrete, 54.0, -0.35, -40.0, 54.6, 0.02, 40.0, 8.0, false);
         addBox(bAsphalt,  54.6, -0.55, -40.0, 80.0, -0.32, 40.0, 12.0, false);
-        // Sidewalk continuation in front of neighbors
         addBox(bConcrete, 39.0, -0.35, -40.0, 54.0, 0.02, -12.5, 8.0, false);
         addBox(bConcrete, 39.0, -0.35,  12.5, 54.0, 0.02,  40.0, 8.0, false);
 
-        // Signature Street Tree in Slatted Wooden Planter Box (exact Street View position!)
+        // Street tree in slatted wood planter box (matches official floor plan & hero photo!)
         setPart('EXT-STREET-TREE', '44th Ave Street Tree & Wooden Planter Box');
-        addBox(bWoodBeam, 50.6, 0.02, -0.8, 53.6, 1.35, 2.2, 3.0, true);
-        addBox(bSoil,     50.8, 1.15, -0.6, 53.4, 1.38, 2.0, 3.0, false);
-        addBox(bWoodBeam, 51.9, 1.35, 0.5, 52.3, 5.2, 0.9, 2.0, false); // trunk
-        addBox(bFoliage,  50.4, 4.6, -1.2, 53.8, 8.8, 2.6, 4.0, false);
-        addBox(bFoliage,  51.0, 7.6, -0.5, 53.2, 10.6, 1.9, 4.0, false);
+        addBox(bWoodBeam, 50.6, 0.02, -1.0, 53.6, 1.35, 2.0, 3.0, true);
+        addBox(bSoil,     50.8, 1.15, -0.8, 53.4, 1.38, 1.8, 3.0, false);
+        addBox(bWoodBeam, 51.9, 1.35, 0.3, 52.3, 5.2, 0.7, 2.0, false);
+        addBox(bFoliage,  50.4, 4.6, -1.4, 53.8, 8.8, 2.4, 4.0, false);
+        addBox(bFoliage,  51.0, 7.6, -0.7, 53.2, 10.6, 1.7, 4.0, false);
 
-        // Potted plants flanking the front stacked-stone portico (Street View detail!)
+        // Front entry potted greenery (seen in 00_front_hero.jpg)
         setPart('EXT-FRONT-PLANTERS', 'Front Entry Potted Plants');
-        for (const pz of [-11.8, -10.8, -1.6]) {
-          addBox(bTerracotta, 40.8, 0.02, pz - 0.5, 41.8, 1.1, pz + 0.5, 2.0, true);
-          addBox(bFoliage,    40.6, 1.05, pz - 0.7, 42.0, 2.5, pz + 0.7, 3.0, false);
+        for (const pz of [-11.8, -1.4]) {
+          addBox(bCharcoal, 40.7, 0.02, pz - 0.45, 41.6, 1.05, pz + 0.45, 2.0, true);
+          addBox(bFoliage,  40.5, 1.0,  pz - 0.65, 41.8, 2.4,  pz + 0.65, 3.0, false);
         }
 
         // ---------------------------------------------------------------------
-        // B. STRUCTURAL SLABS (LOWER FLOOR, UPPER FLOOR, FLAT ROOF + SKYLIGHTS)
+        // B. FLOOR SLABS & FLAT ROOF WITH 2 SKYLIGHTS
         // ---------------------------------------------------------------------
-        // Lower floor concrete slab (Garage + Guest Suite)
-        setPart('STRUCT-LOWER-SLAB', 'Lower Level Floor Slab (Garage & Guest Suite)');
-        addBox(bConcrete, 20.0, -0.3, -12.5, 39.0, yLo, 12.5, 8.0, true);  // Garage + Foyer
-        addBox(bIntFloor,  0.0, -0.2, -12.5, 20.0, yLo, 12.5, 6.0, false); // Guest Suite hardwood
+        // First Floor Slabs (matched to 2020 photos: concrete garage, travertine foyer, bleached oak guest suite & kitchenette)
+        setPart('STRUCT-LOWER-SLAB', 'First Floor Slabs (Garage, Travertine Foyer & Bleached Oak Guest Suite)');
+        addBox(bConcrete,   18.0, -0.3,  -3.0, 39.0, yLo, 12.5, 8.0, true);  // 1-Car Garage
+        addBox(bFoyerTile,  22.0, -0.2, -12.5, 40.5, yLo, -3.0, 4.0, false); // Entry Foyer travertine tile
+        addBox(bDriftFloor,  0.0, -0.2, -12.5, 22.0, yLo, 12.5, 6.0, false); // Guest Suite + Kitchenette bleached oak
 
-        // Upper / Main floor slab (with stairwell opening x=18.5..28.5, z=-12.1..-5.8)
-        setPart('STRUCT-UPPER-FLOOR', 'Upper / Main Level Hardwood Floor (+9\'-0")');
-        addBox(bIntFloor, rearX, yUp - 0.55, -12.2, 18.5, yUp, 12.2, 6.0, false);     // Rear Bedrooms + Bath
-        addBox(bIntFloor, 18.5,  yUp - 0.55,  -5.8, 39.0, yUp, 12.2, 6.0, false);     // Open Living/Dining/Kitchen
-        addBox(bIntFloor, 28.5,  yUp - 0.55, -12.2, 40.3, yUp, -5.8, 6.0, false);     // NE Living Room Bay
-        // Underside ceiling for lower level
-        addBox(bCeilingFixed, 0.2, yUp - 0.65, -12.2, 18.5, yUp - 0.55, 12.2, 6.0, false);
-        addBox(bCeilingFixed, 18.5, yUp - 0.65, -5.8, 38.8, yUp - 0.55, 12.2, 6.0, false);
-        addBox(bCeilingFixed, 28.5, yUp - 0.65, -12.2, 39.4, yUp - 0.55, -5.8, 6.0, false);
+        // Second Floor Warm Honey Oak Hardwood Slab (with stair cutout x=16..24, z=-12.1..-8.6)
+        setPart('STRUCT-UPPER-FLOOR', 'Second Floor Warm Honey Oak Hardwood (+9\'-0")');
+        addBox(bHoneyFloor, rearX, yUp - 0.55, -12.2, 16.0, yUp, 12.2, 5.5, false);
+        addBox(bHoneyFloor, 16.0,  yUp - 0.55,  -8.6, 39.0, yUp, 12.2, 5.5, false);
+        addBox(bHoneyFloor, 24.0,  yUp - 0.55, -12.2, 40.3, yUp, -8.6, 5.5, false);
+        // Lower level ceiling underside
+        addBox(bCeilingFixed, 0.2,  yUp - 0.65, -12.2, 16.0, yUp - 0.55, 12.2, 6.0, false);
+        addBox(bCeilingFixed, 16.0, yUp - 0.65,  -8.6, 38.8, yUp - 0.55, 12.2, 6.0, false);
+        addBox(bCeilingFixed, 24.0, yUp - 0.65, -12.2, 39.4, yUp - 0.55, -8.6, 6.0, false);
 
-        // Flat Membrane Roof + 2 Skylights (Lifts cleanly with Lift Roof toggle!)
+        // Flat Membrane Roof + 2 Skylights (Bath skylight at x=12..15, z=5.5..8.5; Stair/Hall skylight at x=18..22, z=-10..-6.5)
         setPart('ROOF-MAIN', 'Flat Membrane Roof (with 2 Skylights)', { isRoof: true });
-        // Roof deck around skylight #1 (x=21..26, z=-10.8..-7.2) & skylight #2 (x=14..17, z=-10.5..-7.5)
-        addBox(bRoof, rearX, yCeil, -12.5, 14.0, yRoof, 12.5, 8.0, true);
-        addBox(bRoof, 14.0,  yCeil,  -7.5, 21.0, yRoof, 12.5, 8.0, false);
-        addBox(bRoof, 14.0,  yCeil, -12.5, 21.0, yRoof, -10.5, 8.0, false);
-        addBox(bRoof, 17.0,  yCeil, -10.5, 21.0, yRoof,  -7.5, 8.0, false);
-        addBox(bRoof, 21.0,  yCeil,  -7.2, 39.0, yRoof, 12.5, 8.0, false);
-        addBox(bRoof, 21.0,  yCeil, -12.5, 26.0, yRoof, -10.8, 8.0, false);
-        addBox(bRoof, 26.0,  yCeil, -12.5, 40.5, yRoof,  0.5, 8.0, true);
-        // Interior white ceiling underside (lifts with roof)
-        addQuad(bCeiling, [rearX + 0.4, yCeil - 0.04, 12.1], [38.6, yCeil - 0.04, 12.1], [38.6, yCeil - 0.04, -7.0], [rearX + 0.4, yCeil - 0.04, -7.0], 8.0, false);
-        addQuad(bCeiling, [rearX + 0.4, yCeil - 0.04, -7.0], [14.0, yCeil - 0.04, -7.0], [14.0, yCeil - 0.04, -12.1], [rearX + 0.4, yCeil - 0.04, -12.1], 8.0, false);
-        addQuad(bCeiling, [26.0, yCeil - 0.04, -7.0], [40.0, yCeil - 0.04, -7.0], [40.0, yCeil - 0.04, -12.1], [26.0, yCeil - 0.04, -12.1], 8.0, false);
+        addBox(bRoof, rearX, yCeil, -12.5, 12.0, yRoof, 12.5, 8.0, true);
+        addBox(bRoof, 12.0,  yCeil, -12.5, 18.0, yRoof,  5.5, 8.0, false);
+        addBox(bRoof, 12.0,  yCeil,   8.5, 18.0, yRoof, 12.5, 8.0, false);
+        addBox(bRoof, 15.0,  yCeil,   5.5, 18.0, yRoof,  8.5, 8.0, false);
+        addBox(bRoof, 18.0,  yCeil,  -6.5, 39.0, yRoof, 12.5, 8.0, false);
+        addBox(bRoof, 18.0,  yCeil, -12.5, 22.0, yRoof, -10.0, 8.0, false);
+        addBox(bRoof, 22.0,  yCeil, -12.5, 40.5, yRoof,  0.5, 8.0, true);
+        // White ceiling underside (lifts with roof)
+        addQuad(bCeiling, [rearX + 0.4, yCeil - 0.04, 12.1], [38.6, yCeil - 0.04, 12.1], [38.6, yCeil - 0.04, -6.5], [rearX + 0.4, yCeil - 0.04, -6.5], 8.0, false);
+        addQuad(bCeiling, [rearX + 0.4, yCeil - 0.04, -6.5], [18.0, yCeil - 0.04, -6.5], [18.0, yCeil - 0.04, -12.1], [rearX + 0.4, yCeil - 0.04, -12.1], 8.0, false);
+        addQuad(bCeiling, [22.0, yCeil - 0.04, -6.5], [40.0, yCeil - 0.04, -6.5], [40.0, yCeil - 0.04, -12.1], [22.0, yCeil - 0.04, -12.1], 8.0, false);
 
-        // Roof Perimeter Parapet Curbs (N, S, W)
+        // Perimeter Roof Parapet Curbs (White front/sides, Sage-gray rear)
         addBox(bShingleExt, rearX, yRoof, -12.5, 40.5, yRoof + 1.0, -11.9, 5.5, true);
         addBox(bShingleExt, rearX, yRoof,  11.9, 39.0, yRoof + 1.0,  12.5, 5.5, true);
-        addBox(bShingleExt, rearX, yRoof, -12.5, rearX + 0.6, yRoof + 0.9, 12.5, 5.5, true);
+        addBox(bRearSiding, rearX, yRoof, -12.5, rearX + 0.6, yRoof + 0.9, 12.5, 5.5, true);
 
-        // Skylight #1 (Over Stairwell) & Skylight #2 (Over Upper Bath)
-        setPart('ROOF-SKYLIGHT-STAIR', 'Skylight #1 — Central Stairwell', { isRoof: true });
-        addBox(bWhiteTrim, 21.0, yRoof, -10.8, 26.0, yRoof + 0.55, -10.4, 3.0, true);
-        addBox(bWhiteTrim, 21.0, yRoof,  -7.6, 26.0, yRoof + 0.55,  -7.2, 3.0, true);
-        addBox(bWhiteTrim, 21.0, yRoof, -10.4, 21.4, yRoof + 0.55,  -7.6, 3.0, true);
-        addBox(bWhiteTrim, 25.6, yRoof, -10.4, 26.0, yRoof + 0.55,  -7.6, 3.0, true);
-        addQuad(bGlass, [21.3, yRoof + 0.52, -10.5], [25.7, yRoof + 0.52, -10.5], [25.7, yRoof + 0.52, -7.5], [21.3, yRoof + 0.52, -7.5], 4.0, false);
+        // Skylight #1 (Hall/Stairwell) & Skylight #2 (Upper Bath)
+        setPart('ROOF-SKYLIGHT-STAIR', 'Skylight #1 — Central Stairwell & Hall', { isRoof: true });
+        addBox(bWhiteTrim, 18.0, yRoof, -10.0, 22.0, yRoof + 0.55, -9.65, 3.0, true);
+        addBox(bWhiteTrim, 18.0, yRoof,  -6.85, 22.0, yRoof + 0.55, -6.5, 3.0, true);
+        addBox(bWhiteTrim, 18.0, yRoof,  -9.65, 18.35, yRoof + 0.55, -6.85, 3.0, true);
+        addBox(bWhiteTrim, 21.65, yRoof, -9.65, 22.0, yRoof + 0.55, -6.85, 3.0, true);
+        addQuad(bGlass, [18.3, yRoof + 0.52, -9.7], [21.7, yRoof + 0.52, -9.7], [21.7, yRoof + 0.52, -6.8], [18.3, yRoof + 0.52, -6.8], 4.0, false);
 
-        setPart('ROOF-SKYLIGHT-BATH', 'Skylight #2 — Upper Bathroom', { isRoof: true });
-        addBox(bWhiteTrim, 14.0, yRoof, -10.5, 17.0, yRoof + 0.55, -10.1, 3.0, true);
-        addBox(bWhiteTrim, 14.0, yRoof,  -7.9, 17.0, yRoof + 0.55,  -7.5, 3.0, true);
-        addBox(bWhiteTrim, 14.0, yRoof, -10.1, 14.4, yRoof + 0.55,  -7.9, 3.0, true);
-        addBox(bWhiteTrim, 16.6, yRoof, -10.1, 17.0, yRoof + 0.55,  -7.9, 3.0, true);
-        addQuad(bGlass, [14.3, yRoof + 0.52, -10.2], [16.7, yRoof + 0.52, -10.2], [16.7, yRoof + 0.52, -7.8], [14.3, yRoof + 0.52, -7.8], 4.0, false);
+        setPart('ROOF-SKYLIGHT-BATH', 'Skylight #2 — Upper Remodeled Bathroom', { isRoof: true });
+        addBox(bWhiteTrim, 12.0, yRoof, 5.5, 15.0, yRoof + 0.55, 5.85, 3.0, true);
+        addBox(bWhiteTrim, 12.0, yRoof, 8.15, 15.0, yRoof + 0.55, 8.5, 3.0, true);
+        addBox(bWhiteTrim, 12.0, yRoof, 5.85, 12.35, yRoof + 0.55, 8.15, 3.0, true);
+        addBox(bWhiteTrim, 14.65, yRoof, 5.85, 15.0, yRoof + 0.55, 8.15, 3.0, true);
+        addQuad(bGlass, [12.3, yRoof + 0.52, 5.8], [14.7, yRoof + 0.52, 5.8], [14.7, yRoof + 0.52, 8.2], [12.3, yRoof + 0.52, 8.2], 4.0, false);
 
         // ---------------------------------------------------------------------
-        // C. EXTERIOR WALLS — EAST (44TH AVE FACADE), NORTH, SOUTH, WEST (GARDEN)
+        // C. EXTERIOR WALLS — 2020 CRISP WHITE/BLACK FRONT & SAGE-GRAY REAR
         // ---------------------------------------------------------------------
         // C1. EAST FACADE — NORTH PROJECTING BAY (x = 40.5, z = -12.5..+0.5)
-        // Upper living bay with 3-section picture window + corner piers + Spanish terracotta crest!
-        setPart('EXT-FRONT-BAY', 'East Front Projecting Bay — Living Room (Olive-Tan Siding)');
+        setPart('EXT-FRONT-BAY', 'East Front Projecting Bay (2020 Crisp White Siding & Black Trim)');
         addWallWithOpenings(bShingleExt, bIntWall, 'X', 40.5, -12.5, 0.5, yUp, 19.8, -0.55, [
-          { u0: -10.4, u1: -1.6, v0: 10.8, v1: 17.1, type: 'window', mullionV: false, mullionH: 0.24, code: 'WIN-FRONT-BAY', label: 'Living Room 3-Section Picture Window (44th Ave)' }
+          { u0: -10.4, u1: -1.6, v0: 10.8, v1: 17.1, type: 'window', mullionV: false, mullionH: 0.24, frameBatch: bBlackTrim, mullionBatch: bWhiteTrim, code: 'WIN-FRONT-BAY', label: 'Living Room 3-Section Picture Window (Black Frame)' }
         ]);
-        // Flanking vertical mullions for 3-section picture window (wide center + 2 side casements)
-        setPart('WIN-FRONT-BAY', 'Living Room 3-Section Picture Window (44th Ave)');
+        // White inner vertical mullions for 3-section picture window
+        setPart('WIN-FRONT-BAY', 'Living Room 3-Section Picture Window (Black Frame)');
         addBox(bWhiteTrim, 40.15, 11.0, -8.35, 40.35, 16.9, -8.15, 2.0, false);
         addBox(bWhiteTrim, 40.15, 11.0, -3.85, 40.35, 16.9, -3.65, 2.0, false);
 
-        // Raised corner piers & Spanish terracotta barrel-tile parapet crest (iconic Street View feature!)
-        setPart('EXT-FRONT-PIERS', 'Front Bay Corner Piers (Parapet Accent)');
+        // White corner piers + Jet-Black Spanish barrel-tile parapet crest (exact 00_front_hero.jpg!)
+        setPart('EXT-FRONT-PIERS', 'Front Bay White Corner Piers');
         addBox(bShingleExt, 39.7, 19.6, -12.5, 40.6, 20.85, -10.3, 5.0, true);
         addBox(bShingleExt, 39.7, 19.6,  -1.7, 40.6, 20.85,   0.5, 5.0, true);
         addBox(bWhiteTrim,  39.65, 20.82, -12.55, 40.68, 21.0, -10.25, 3.0, true);
         addBox(bWhiteTrim,  39.65, 20.82,  -1.75, 40.68, 21.0,   0.55, 3.0, true);
 
-        setPart('EXT-TERRACOTTA-CREST', 'Spanish Barrel-Tile Terracotta Parapet Crest');
-        addBox(bTerracotta, 39.8, 19.25, -10.3, 40.75, 20.35, -1.7, 3.5, true);
-        // Subtle decorative horizontal belt course between upper bay & stone portico
-        addBox(bTrim, 39.8, 8.85, -12.55, 40.68, 9.25, 0.55, 3.0, true);
+        setPart('EXT-BLACK-TILE-CREST', 'Jet-Black Spanish Barrel-Tile Parapet Crest (2020 Update)');
+        addBox(bBlackTile, 39.8, 19.25, -10.3, 40.75, 20.35, -1.7, 3.5, true);
+        addBox(bWhiteTrim, 39.8, 8.85, -12.55, 40.68, 9.25, 0.55, 3.0, true);
 
-        // Ground-floor stacked-stone portico surround + recessed mahogany entry door!
-        setPart('EXT-STONE-PORTICO', 'Stacked Stone Front Entry Portico');
-        addWallWithOpenings(bStoneFront, bIntWall, 'X', 40.5, -12.5, 0.5, 0.0, yUp, -0.55, [
+        // Ground-floor painted white stone surround + jet-black recessed entry door w/ sidelights
+        setPart('EXT-WHITE-PORTICO', 'Painted White Stone Front Entry Portico');
+        addWallWithOpenings(bWhiteStone, bIntWall, 'X', 40.5, -12.5, 0.5, 0.0, yUp, -0.55, [
           { u0: -9.8, u1: -3.8, v0: 0.2, v1: 7.9, type: 'open' }
         ]);
-        // Recessed entry alcove jambs & soffit
-        addBox(bStoneFront, 39.2, 0.0, -10.0, 40.5, 8.1, -9.6, 4.0, false);
-        addBox(bStoneFront, 39.2, 0.0,  -4.0, 40.5, 8.1, -3.6, 4.0, false);
-        addBox(bWoodBeam,   39.2, 7.85, -9.8, 40.5, 8.2, -3.8, 4.0, false);
-        // Rich Mahogany Front Entry Door (animated clickable!) + flanking glass sidelights
-        setPart('DOOR-FRONT-ENTRY', 'Mahogany Front Entry Door w/ Arched Glass & Sidelights (Click to Open)');
-        // Sidelights
-        addBox(bMahogany, 39.2, 0.2, -9.6, 39.55, 7.85, -8.5, 3.0, true);
+        addBox(bWhiteStone, 39.2, 0.0, -10.0, 40.5, 8.1, -9.6, 4.0, false);
+        addBox(bWhiteStone, 39.2, 0.0,  -4.0, 40.5, 8.1, -3.6, 4.0, false);
+        addBox(bWhiteTrim,  39.2, 7.85, -9.8, 40.5, 8.2, -3.8, 4.0, false);
+
+        // Jet-Black Front Entry Door + Sidelights (clickable!)
+        setPart('DOOR-FRONT-ENTRY', 'Jet-Black Front Entry Door w/ Arched Glass & Sidelights (Click to Open)');
+        addBox(bBlackTrim, 39.2, 0.2, -9.6, 39.55, 7.85, -8.5, 3.0, true);
         addQuad(bGlass, [39.38, 1.5, -9.4], [39.38, 1.5, -8.65], [39.38, 7.2, -8.65], [39.38, 7.2, -9.4], 3.0, false);
-        addBox(bMahogany, 39.2, 0.2, -5.1, 39.55, 7.85, -4.0, 3.0, true);
+        addBox(bBlackTrim, 39.2, 0.2, -5.1, 39.55, 7.85, -4.0, 3.0, true);
         addQuad(bGlass, [39.38, 1.5, -4.95], [39.38, 1.5, -4.2], [39.38, 7.2, -4.2], [39.38, 7.2, -4.95], 3.0, false);
-        // Animated Mahogany Door Leaf
         beginDoorObject('DOOR-FRONT-ENTRY', 39.38, -8.5, -88, 0);
-        addBox(bMahogany, 39.22, 0.2, -8.5, 39.52, 7.85, -5.1, 4.0, true);
+        addBox(bBlackTrim, 39.22, 0.2, -8.5, 39.52, 7.85, -5.1, 4.0, true);
         addQuad(bGlass, [39.54, 2.2, -7.9], [39.54, 2.2, -5.7], [39.54, 6.9, -5.7], [39.54, 6.9, -7.9], 3.0, false);
         addQuad(bGlass, [39.20, 2.2, -5.7], [39.20, 2.2, -7.9], [39.20, 6.9, -7.9], [39.20, 6.9, -5.7], 3.0, false);
-        addBox(bHandle, 39.12, 3.2, -5.45, 39.62, 4.0, -5.28, 2.0, false);
+        addBox(bBrass, 39.12, 3.2, -5.45, 39.62, 4.0, -5.28, 2.0, false);
         endDoorObject();
 
-        // Bay side return wall at z = +0.5 (x = 39.0..40.5)
+        // Bay return wall at z = +0.5
         setPart('EXT-FRONT-BAY-RETURN', 'Front Bay South Return Wall');
         addBox(bShingleExt, 39.0, yUp, 0.0, 40.5, 19.8, 0.5, 5.5, true);
-        addBox(bStoneFront, 39.0, 0.0, 0.0, 40.5, yUp,  0.5, 5.0, true);
+        addBox(bWhiteStone, 39.0, 0.0, 0.0, 40.5, yUp,  0.5, 5.0, true);
 
-        // C2. EAST FACADE — SOUTH RECESSED HALF (x = 39.0, z = +0.5..+12.5)
-        // Upper multi-pane grid window + Lower 1-car sectional garage door
-        setPart('EXT-FRONT-SOUTH', 'East Front South Wall — Dining Window & Garage');
+        // C2. EAST FACADE — SOUTH RECESSED HALF (Dining 4x4 Black-Trimmed Window + Jet-Black Garage Door)
+        setPart('EXT-FRONT-SOUTH', 'East Front South Wall — Dining Window & Jet-Black Garage');
         addWallWithOpenings(bShingleExt, bIntWall, 'X', 39.0, 0.5, 12.5, yUp, 19.6, -0.55, [
-          { u0: 3.4, u1: 9.2, v0: 11.2, v1: 16.6, type: 'window', mullionV: true, mullionH: 0.5, code: 'WIN-FRONT-DINING', label: 'Upper Front Multi-Pane Dining Window' }
+          { u0: 3.4, u1: 9.2, v0: 11.2, v1: 16.6, type: 'window', mullionV: true, mullionH: 0.5, frameBatch: bBlackTrim, mullionBatch: bWhiteTrim, code: 'WIN-FRONT-DINING', label: 'Dining Area 4x4 Multi-Pane Window (Black Frame)' }
         ]);
-        // Extra grid bars for authentic 4x4 grid look
-        setPart('WIN-FRONT-DINING', 'Upper Front Multi-Pane Dining Window');
-        for (const mz of [4.85, 7.75]) {
-          addBox(bWhiteTrim, 38.68, 11.4, mz - 0.05, 38.82, 16.4, mz + 0.05, 2.0, false);
-        }
-        for (const my of [12.55, 15.25]) {
-          addBox(bWhiteTrim, 38.68, my - 0.05, 3.6, 38.82, my + 0.05, 9.0, 2.0, false);
-        }
+        setPart('WIN-FRONT-DINING', 'Dining Area 4x4 Multi-Pane Window (Black Frame)');
+        for (const mz of [4.85, 7.75]) addBox(bWhiteTrim, 38.68, 11.4, mz - 0.05, 38.82, 16.4, mz + 0.05, 2.0, false);
+        for (const my of [12.55, 15.25]) addBox(bWhiteTrim, 38.68, my - 0.05, 3.6, 38.82, my + 0.05, 9.0, 2.0, false);
 
-        // Ground-floor garage opening with stone pilasters
-        addWallWithOpenings(bStoneFront, bIntWall, 'X', 39.0, 0.5, 12.5, 0.0, yUp, -0.55, [
+        addWallWithOpenings(bWhiteStone, bIntWall, 'X', 39.0, 0.5, 12.5, 0.0, yUp, -0.55, [
           { u0: 1.6, u1: 11.0, v0: 0.0, v1: 7.6, type: 'open' }
         ]);
-        // Animated Sectional Garage Door (slides/swings open on click!)
-        setPart('DOOR-GARAGE', '1-Car Sectional Garage Door (Click to Open)');
+        // Jet-Black Sectional Garage Door (clickable!)
+        setPart('DOOR-GARAGE', 'Jet-Black 1-Car Sectional Garage Door (Click to Open)');
         beginDoorObject('DOOR-GARAGE', 38.85, 1.6, 82, 0);
-        addBox(bGarageDoor, 38.65, 0.05, 1.6, 38.95, 7.55, 11.0, 4.0, true);
-        // Horizontal panel lines & vertical side glass lites (matching Street View!)
+        addBox(bBlackTrim, 38.65, 0.05, 1.6, 38.95, 7.55, 11.0, 4.0, true);
         for (let r = 1; r < 5; r++) {
           const py = r * 1.5;
-          addBox(bTrim, 38.92, py - 0.04, 1.65, 39.00, py + 0.04, 10.95, 2.0, false);
-          addQuad(bGlass, [38.98, py - 1.25, 2.0], [38.98, py - 1.25, 3.4], [38.98, py - 0.25, 3.4], [38.98, py - 0.25, 2.0], 2.0, false);
+          addBox(bCharcoal, 38.92, py - 0.03, 1.65, 39.00, py + 0.03, 10.95, 2.0, false);
         }
         endDoorObject();
 
-        // C3. NORTH & SOUTH PARTY / EXTERIOR WALLS (Zero-lot-line Sunset Rowhouse walls)
+        // C3. NORTH & SOUTH EXTERIOR WALLS
         setPart('EXT-WALL-NORTH', 'North Exterior Wall (Adjacent to 2043 44th Ave)');
         addWallWithOpenings(bShingleExt, bIntWall, 'Z', -12.5, rearX, 40.5, 0.0, yRoof, 0.5, []);
-
         setPart('EXT-WALL-SOUTH', 'South Exterior Wall (Adjacent to 2051 44th Ave)');
         addWallWithOpenings(bShingleExt, bIntWall, 'Z', 12.5, rearX, 39.0, 0.0, yRoof, -0.5, []);
 
-        // C4. WEST GARDEN / OCEAN-VIEW REAR FACADE (x = rearX)
-        setPart('EXT-WALL-WEST', 'West Garden & Ocean-View Rear Facade');
+        // C4. WEST GARDEN / OCEAN-VIEW REAR FACADE (Coastal Sage-Gray Siding + Crisp White Trim!)
+        setPart('EXT-WALL-WEST', 'West Garden Facade (Coastal Sage-Gray Horizontal Siding)');
         if (!isRearExp) {
-          // Existing Upper Rear Wall (x = 0): Primary Ocean-View Window + Deck Door + Bed 2 Window
-          addWallWithOpenings(bShingleExt, bIntWall, 'X', 0.0, -12.5, 12.5, yUp, yRoof, 0.55, [
-            { u0: -10.5, u1: -4.2, v0: 11.0, v1: 16.8, type: 'window', mullionV: true, mullionH: 0.25, code: 'WIN-PRIMARY-OCEAN', label: 'Primary Bedroom Ocean-View Window' },
-            { u0: -3.5,  u1: -0.6, v0: 9.0,  v1: 16.2, type: 'door', code: 'DOOR-UPPER-DECK', label: 'Upper Deck Glass Door (Click to Open)' },
-            { u0: 2.2,   u1: 10.2, v0: 11.0, v1: 16.8, type: 'window', mullionV: true, mullionH: 0.25, code: 'WIN-BED2-OCEAN', label: 'Bedroom 2 Ocean-View Window' }
+          // 2nd Floor West: Bedroom 2 (NW, z=-12..0) French Doors to Upper Deck; Primary Bed (SW, z=0..12) Ocean-View Window
+          addWallWithOpenings(bRearSiding, bIntWall, 'X', 0.0, -12.5, 12.5, yUp, yRoof, 0.55, [
+            { u0: -9.8, u1: -6.8, v0: yUp, v1: 16.4, type: 'french_door', code: 'DOOR-UDECK-N', label: 'Bedroom 2 French Door to Upper Deck (North Leaf)' },
+            { u0: -6.8, u1: -3.8, v0: yUp, v1: 16.4, type: 'french_door', code: 'DOOR-UDECK-S', label: 'Bedroom 2 French Door to Upper Deck (South Leaf)' },
+            { u0:  2.2, u1: 10.2, v0: 11.2, v1: 16.8, type: 'window', mullionV: true, mullionH: 0.25, frameBatch: bWhiteTrim, mullionBatch: bWhiteTrim, code: 'WIN-PRIMARY-OCEAN', label: 'Primary Bedroom Ocean-View Window (SW)' }
           ]);
         } else {
-          // Option B: 8-ft Rear Upper Expansion with Floor-to-Ceiling Ocean-View Glazing!
-          addWallWithOpenings(bShingleExt, bIntWall, 'X', rearX, -12.5, 12.5, yUp, yRoof, 0.55, [
-            { u0: -10.8, u1: -1.2, v0: 9.2, v1: 17.2, type: 'window', mullionV: true, mullionH: 0.80, code: 'WIN-EXP-PRIMARY', label: 'Option B — Primary Floor-to-Ceiling Ocean Glass' },
-            { u0: 1.2,   u1: 10.8, v0: 9.2, v1: 17.2, type: 'window', mullionV: true, mullionH: 0.80, code: 'WIN-EXP-BED2', label: 'Option B — Bedroom 2 Floor-to-Ceiling Ocean Glass' }
+          addWallWithOpenings(bRearSiding, bIntWall, 'X', rearX, -12.5, 12.5, yUp, yRoof, 0.55, [
+            { u0: -10.8, u1: -1.2, v0: 9.2, v1: 17.2, type: 'window', mullionV: true, mullionH: 0.80, frameBatch: bBlackTrim, mullionBatch: bBlackTrim, code: 'WIN-EXP-BED2', label: 'Option B — NW Floor-to-Ceiling Ocean Glass' },
+            { u0:   1.2, u1: 10.8, v0: 9.2, v1: 17.2, type: 'window', mullionV: true, mullionH: 0.80, frameBatch: bBlackTrim, mullionBatch: bBlackTrim, code: 'WIN-EXP-PRIMARY', label: 'Option B — Primary Floor-to-Ceiling Ocean Glass' }
           ]);
-          // Support steel posts under 8-ft cantilevered upper expansion
           setPart('EXT-EXP-POSTS', 'Option B — Rear Expansion Steel Support Columns');
-          addBox(bMetal, -7.8, 0.2, -12.2, -7.2, yUp, -11.6, 2.0, true);
-          addBox(bMetal, -7.8, 0.2,  11.6, -7.2, yUp,  12.2, 2.0, true);
+          addBox(bBlackTrim, -7.8, 0.2, -12.2, -7.2, yUp, -11.6, 2.0, true);
+          addBox(bBlackTrim, -7.8, 0.2,  11.6, -7.2, yUp,  12.2, 2.0, true);
         }
-        // Lower Rear Wall (x = 0, Ground Floor): Guest Suite French Doors to Lower Patio + Window
-        addWallWithOpenings(bShingleExt, bIntWall, 'X', 0.0, -12.5, 12.5, 0.0, yUp, 0.55, [
-          { u0: -8.2, u1: -5.2, v0: 0.2, v1: 7.4, type: 'french_door', code: 'DOOR-PATIO-N', label: 'Lower Patio French Door (North Leaf)' },
-          { u0: -5.2, u1: -2.2, v0: 0.2, v1: 7.4, type: 'french_door', code: 'DOOR-PATIO-S', label: 'Lower Patio French Door (South Leaf)' },
-          { u0: 2.5,  u1: 9.5,  v0: 2.6, v1: 7.2, type: 'window', mullionV: true, mullionH: 0.35, code: 'WIN-GUEST-PATIO', label: 'Lower Guest Suite Patio Window' }
+        // 1st Floor West: Guest Suite (NW, z=-12..0) Sliding Glass Door to Lower Deck; Kitchenette (SW) Window
+        addWallWithOpenings(bRearSiding, bIntWall, 'X', 0.0, -12.5, 12.5, 0.0, yUp, 0.55, [
+          { u0: -9.5, u1: -6.2, v0: yLo, v1: 7.4, type: 'french_door', code: 'DOOR-LDECK-N', label: 'Lower Guest Suite Patio Door (North Leaf)' },
+          { u0: -6.2, u1: -2.9, v0: yLo, v1: 7.4, type: 'french_door', code: 'DOOR-LDECK-S', label: 'Lower Guest Suite Patio Door (South Leaf)' },
+          { u0:  2.8, u1:  9.2, v0: 3.6, v1: 7.2, type: 'window', mullionV: true, mullionH: 0.4, frameBatch: bWhiteTrim, mullionBatch: bWhiteTrim, code: 'WIN-KITCHENETTE', label: 'Lower Kitchenette Garden Window' }
         ]);
 
         // ---------------------------------------------------------------------
-        // D. UPPER / MAIN LEVEL INTERIOR (OPEN LIVING/DINING/KITCHEN + 2 BR + BATH)
+        // D. SECOND FLOOR INTERIOR (975 SF — EXACT OFFICIAL FLOOR PLAN LAYOUT)
         // ---------------------------------------------------------------------
-        // Rear bedrooms partition wall (x = 12.5) with doorway openings to Primary & Bed 2
-        setPart('INT-UPPER-WALLS', 'Upper Level Interior Partition Walls');
-        addWallWithOpenings(bIntWall, bIntWall, 'X', 12.5, -12.0, 12.0, yUp, yCeil, 0.4, [
-          { u0: -3.6, u1: -0.8, v0: yUp, v1: yUp + 7.0, type: 'open' }, // Primary door opening
-          { u0:  0.8, u1:  3.6, v0: yUp, v1: yUp + 7.0, type: 'open' }  // Bed 2 door opening
+        setPart('INT-UPPER-WALLS', 'Second Floor Interior Walls (Gallery White)');
+        // Rear bedrooms partition wall (x = 12.0, north/south bedroom entrances)
+        addWallWithOpenings(bIntWall, bIntWall, 'X', 12.0, -12.0, 4.0, yUp, yCeil, 0.4, [
+          { u0: -6.0, u1: -3.2, v0: yUp, v1: yUp + 7.0, type: 'open' }, // Bed 2 (NW) entry
+          { u0:  0.8, u1:  3.6, v0: yUp, v1: yUp + 7.0, type: 'open' }  // Primary (SW) entry
         ]);
-        // Divider between Primary Bedroom & Bedroom 2 (z = 0, x = rearX..12.5)
-        addBox(bIntWall, rearX + 0.5, yUp, -0.2, 12.5, yCeil, 0.2, 6.0, false);
+        // Center wall & back-to-back closets between Primary (SW, +Z) and Bed 2 (NW, -Z)
+        addBox(bIntWall, rearX + 0.5, yUp, -0.2, 12.0, yCeil, 0.2, 6.0, false);
+        // Primary Bedroom mirrored sliding closet (along z=0.2..2.2, x=4..10)
+        setPart('INT-PRIMARY-CLOSET', 'Primary Bedroom Mirrored Closet');
+        addBox(bIntWall, 3.8, yUp, 0.2, 10.2, yCeil, 2.2, 5.0, false);
+        addQuad(bOceanGlass, [4.2, yUp + 0.2, 2.22], [9.8, yUp + 0.2, 2.22], [9.8, yUp + 7.4, 2.22], [4.2, yUp + 7.4, 2.22], 4.0, false);
+        // Bed 2 closet (along z=-2.2..-0.2, x=4..10)
+        addBox(bIntWall, 3.8, yUp, -2.2, 10.2, yCeil, -0.2, 5.0, false);
 
-        // Upper Bathroom enclosure (x = 12.5..18.5, z = -12.0..-4.0)
-        addBox(bIntWall, 18.3, yUp, -12.0, 18.7, yCeil, -4.0, 6.0, false);
-        addWallWithOpenings(bIntWall, bIntWall, 'Z', -4.0, 12.5, 18.5, yUp, yCeil, 0.4, [
-          { u0: 14.2, u1: 16.8, v0: yUp, v1: yUp + 7.0, type: 'open' }
+        // Upper Remodeled Bathroom (South-Center: x = 10.5..16.2, z = +4.2..+12.0) — EXACT floor plan position!
+        setPart('INT-UPPER-BATH-WALLS', 'Upper Bathroom Partition Walls');
+        addBox(bIntWall, 10.5, yUp, 4.2, 10.9, yCeil, 12.0, 6.0, false);
+        addBox(bIntWall, 16.0, yUp, 4.2, 16.4, yCeil, 12.0, 6.0, false);
+        addWallWithOpenings(bIntWall, bIntWall, 'Z', 4.2, 10.5, 16.4, yUp, yCeil, 0.4, [
+          { u0: 11.4, u1: 14.0, v0: yUp, v1: yUp + 7.0, type: 'open' }
         ]);
-        // Stairwell half-wall / guardrail on upper level (x = 18.5..28.5, z = -5.8)
-        setPart('INT-STAIR-RAIL', 'Upper Stairwell Guardrail');
-        addBox(bIntWall, 18.5, yUp, -6.0, 28.5, yUp + 3.4, -5.65, 4.0, true);
-        addBox(bWoodBeam, 18.4, yUp + 3.4, -6.1, 28.6, yUp + 3.6, -5.55, 3.0, true);
+        // Stairwell guardrail (North wall: x = 16..24, z = -8.6)
+        setPart('INT-STAIR-RAIL', 'Second Floor Stairwell Guardrail');
+        addBox(bIntWall, 16.0, yUp, -8.8, 24.0, yUp + 3.4, -8.45, 4.0, true);
+        addBox(bWoodBeam, 15.9, yUp + 3.4, -8.9, 24.1, yUp + 3.6, -8.35, 3.0, true);
+        // Short feature partition column between Living & Kitchen peninsula (visible in 05/06/29!)
+        addBox(bIntWall, 23.0, yUp, -1.8, 24.8, yCeil, -0.4, 5.0, false);
 
-        // D1. Living Room Furniture (NE, x = 20..40, z = -12..+1.5)
-        setPart('INT-LIVING-FIREPLACE', 'Living Room Fireplace & Hearth');
-        addBox(bStoneFront, 31.0, yUp, -12.0, 36.2, yCeil, -10.8, 4.0, true);
-        addBox(bBlack,      32.2, yUp + 0.4, -10.85, 35.0, yUp + 3.2, -10.75, 2.0, false);
-        addBox(bWoodBeam,   30.6, yUp + 4.1, -11.0, 36.6, yUp + 4.45, -10.3, 3.0, true);
-
-        setPart('INT-LIVING-SOFA', 'Living Room L-Sectional Sofa & Coffee Table');
-        addBox(bSofa, 29.0, yUp, -2.5, 37.5, yUp + 1.5, 0.2, 4.0, true);
-        addBox(bSofa, 29.0, yUp + 1.5, -0.5, 37.5, yUp + 2.8, 0.2, 4.0, true);
-        addBox(bSofa, 29.0, yUp, -6.8, 31.8, yUp + 1.5, -2.5, 4.0, true);
-        addBox(bSofa, 29.0, yUp + 1.5, -6.8, 29.7, yUp + 2.8, -2.5, 4.0, true);
-        // Coffee table
-        addBox(bWoodBeam, 32.8, yUp, -6.2, 36.5, yUp + 1.35, -3.6, 3.0, true);
-
-        // D2. Dining Area (SE Front, x = 28..38, z = +2.5..+11.5)
-        setPart('INT-DINING-TABLE', 'Dining Table & 6 Chairs');
-        addBox(bWoodBeam, 30.2, yUp + 2.35, 4.2, 36.8, yUp + 2.6, 7.6, 4.0, true);
-        for (const cx of [30.6, 36.4]) for (const cz of [4.5, 7.3]) {
-          addBox(bWoodBeam, cx - 0.12, yUp, cz - 0.12, cx + 0.12, yUp + 2.35, cz + 0.12, 2.0, false);
+        // D1. REMODELED NAVY-BLUE & GOLDEN GRANITE KITCHEN (Photos 06-10: x = 16.4..29.0, z = -0.5..+12.0)
+        setPart('INT-KITCHEN', 'Remodeled Kitchen (Navy Shaker Lowers, White Uppers, Golden Granite & Stainless)');
+        // South perimeter wall (z = +9.8..+12.0): Navy lowers + Golden granite counter & backsplash + White uppers + Stainless Fridge & Range/Hood
+        addBox(bNavyCab, 16.5, yUp, 9.8, 26.2, yUp + 2.95, 12.0, 4.0, true);
+        addBox(bGranite, 16.4, yUp + 2.95, 9.65, 26.3, yUp + 3.12, 12.0, 3.0, true);
+        addBox(bGranite, 16.5, yUp + 3.12, 11.82, 26.2, yUp + 4.9, 12.0, 3.0, false); // Full-height granite backsplash
+        addBox(bCabinet, 16.5, yUp + 4.9, 10.6, 20.6, yUp + 8.4, 12.0, 4.0, true);     // White upper cabinets
+        addBox(bCabinet, 24.4, yUp + 4.9, 10.6, 26.2, yUp + 8.4, 12.0, 4.0, true);
+        // Stainless Pro Gas Range & Chimney Hood (x = 20.8..24.2)
+        addBox(bStainless, 20.8, yUp, 9.6, 24.2, yUp + 3.08, 11.9, 3.0, true);
+        addBox(bStainless, 20.8, yUp + 5.2, 10.1, 24.2, yUp + 8.8, 11.9, 3.0, true);
+        // Stainless French-Door Fridge (x = 26.4..29.4, z = 9.4..12.0 — photo 06/07!)
+        addBox(bStainless, 26.4, yUp, 9.4, 29.4, yUp + 6.8, 12.0, 4.0, true);
+        addBox(bCabinet, 26.4, yUp + 6.8, 9.8, 29.4, yUp + 8.4, 12.0, 4.0, true);
+        // West kitchen wall (x = 16.4..18.6, z = 3.2..9.8): Sink, DW, Navy lowers, Granite, White uppers & open shelving
+        addBox(bNavyCab, 16.4, yUp, 3.2, 18.6, yUp + 2.95, 9.8, 4.0, true);
+        addBox(bGranite, 16.4, yUp + 2.95, 3.1, 18.75, yUp + 3.12, 9.8, 3.0, true);
+        addBox(bGranite, 16.4, yUp + 3.12, 3.2, 16.6, yUp + 4.9, 9.8, 3.0, false);
+        addBox(bCabinet, 16.4, yUp + 4.9, 3.2, 17.8, yUp + 8.4, 9.8, 4.0, true);
+        addBox(bStainless, 16.5, yUp + 0.1, 3.4, 18.55, yUp + 2.85, 5.4, 3.0, true); // Stainless dishwasher
+        // Navy Breakfast Peninsula (x = 23.0..28.8, z = -0.4..+2.2 — exact photos 05/06/09!)
+        addBox(bNavyCab, 23.2, yUp, 0.0, 28.6, yUp + 2.95, 2.0, 4.0, true);
+        addBox(bGranite, 22.8, yUp + 2.95, -0.7, 29.0, yUp + 3.12, 2.2, 3.0, true);
+        // Two black-and-glass globe pendant lights hanging over peninsula (photos 06/09)
+        for (const px of [24.6, 27.2]) {
+          addBox(bBlackTrim, px - 0.04, yUp + 5.6, 0.8, px + 0.04, yCeil, 0.88, 1.0, false);
+          addBox(bGlass,     px - 0.35, yUp + 5.0, 0.5, px + 0.35, yUp + 5.6, 1.2, 2.0, false);
         }
-        for (const cx of [31.2, 33.5, 35.8]) {
-          addBox(bSofa, cx - 0.7, yUp, 3.0, cx + 0.7, yUp + 1.5, 4.1, 2.0, false);
-          addBox(bSofa, cx - 0.7, yUp, 7.7, cx + 0.7, yUp + 1.5, 8.8, 2.0, false);
-        }
 
-        // D3. Open Remodeled Kitchen (South-Center, x = 16..27, z = +2.2..+12.0)
-        setPart('INT-KITCHEN', 'Open-Plan Remodeled Kitchen (Quartz Counters & Peninsula)');
-        // South perimeter counter + uppers
-        addBox(bCabinet, 16.0, yUp, 9.8, 27.0, yUp + 2.95, 12.0, 4.0, true);
-        addBox(bCounter, 15.9, yUp + 2.95, 9.65, 27.1, yUp + 3.12, 12.0, 4.0, true);
-        addBox(bCabinet, 16.0, yUp + 4.8, 10.6, 23.0, yUp + 7.6, 12.0, 4.0, true);
-        // Range / Stove & Stainless Hood
-        addBox(bMetal, 23.2, yUp, 9.7, 25.8, yUp + 3.05, 11.9, 3.0, true);
-        addBox(bMetal, 23.2, yUp + 5.2, 10.2, 25.8, yUp + 8.8, 11.9, 3.0, true);
-        // West kitchen counter + Stainless Refrigerator
-        addBox(bCabinet, 16.0, yUp, 3.6, 18.2, yUp + 2.95, 9.8, 4.0, true);
-        addBox(bCounter, 16.0, yUp + 2.95, 3.5, 18.35, yUp + 3.12, 9.8, 4.0, true);
-        addBox(bMetal,   16.0, yUp, 0.8, 18.6, yUp + 6.4, 3.5, 4.0, true); // Fridge
-        // Breakfast Peninsula (x = 24.8..27.0, z = 2.8..9.8)
-        addBox(bCabinet, 25.0, yUp, 2.8, 27.0, yUp + 2.95, 9.8, 4.0, true);
-        addBox(bCounter, 24.6, yUp + 2.95, 2.6, 27.5, yUp + 3.12, 9.8, 4.0, true);
-
-        // D4. Upper Remodeled Full Bath (x = 12.9..18.3, z = -12.0..-4.0)
-        setPart('INT-UPPER-BATH', 'Upper Remodeled Full Bathroom (Skylit)');
-        addBox(bFixture, 13.0, yUp, -11.9, 15.6, yUp + 1.6, -6.5, 3.0, true); // Tub/shower
-        addBox(bCabinet, 16.2, yUp, -11.9, 18.2, yUp + 2.8, -7.8, 3.0, true); // Vanity
-        addBox(bCounter, 16.1, yUp + 2.8, -11.9, 18.2, yUp + 2.95, -7.7, 3.0, true);
-        addBox(bFixture, 16.6, yUp, -6.6, 18.1, yUp + 1.5, -5.2, 2.0, true);  // Toilet
-
-        // D5. Ocean-View Primary Bedroom (NW, x = rearX..12.5, z = -12.0..-0.2)
-        setPart('INT-PRIMARY-BED', 'Primary Bedroom — Ocean View (Queen Bed & Closet)');
-        addBox(bWoodBeam, 5.2, yUp, -11.8, 10.6, yUp + 3.6, -11.4, 3.0, true); // Headboard
-        addBox(bBed,      5.3, yUp + 0.5, -11.4, 10.5, yUp + 2.0, -4.6, 4.0, true);
-        addBox(bWoodBeam, 3.4, yUp, -11.8, 5.0, yUp + 1.8, -10.2, 2.0, true); // Nightstand
-        addBox(bCabinet, 10.5, yUp, -11.9, 12.4, yUp + 7.6, -5.2, 4.0, true); // Closet
-
-        // D6. Ocean-View Bedroom 2 (SW, x = rearX..12.5, z = +0.2..+12.0)
-        setPart('INT-BED2', 'Bedroom 2 — Ocean View (Bed, Desk & Closet)');
-        addBox(bWoodBeam, 4.8, yUp, 11.4, 9.8, yUp + 3.4, 11.8, 3.0, true); // Headboard
-        addBox(bBed,      4.9, yUp + 0.5, 5.0, 9.7, yUp + 1.9, 11.4, 4.0, true);
-        addBox(bWoodBeam, 1.0, yUp + 2.3, 1.0, 3.4, yUp + 2.5, 5.2, 3.0, true); // Ocean-view desk
-        addBox(bCabinet, 10.5, yUp, 5.2, 12.4, yUp + 7.6, 11.9, 4.0, true);     // Closet
+        // D2. UPPER REMODELED FULL BATHROOM (Photo 16: Navy Vanity, Gold Round Mirror, White Subway Tub/Shower)
+        setPart('INT-UPPER-BATH', 'Upper Remodeled Bath (Navy Vanity, Gold Mirror & Subway Tub)');
+        addBox(bFixture, 11.0, yUp, 9.0, 15.8, yUp + 1.65, 11.9, 3.0, true);  // White soaking tub
+        addQuad(bGlass, [11.0, yUp + 1.65, 9.0], [13.8, yUp + 1.65, 9.0], [13.8, yUp + 6.8, 9.0], [11.0, yUp + 6.8, 9.0], 3.0, false); // Glass half-panel
+        addBox(bBrass,   11.2, yUp + 6.2, 10.3, 11.7, yUp + 6.5, 10.6, 2.0, false); // Brass rain shower
+        addBox(bNavyCab, 13.8, yUp, 4.6, 15.9, yUp + 2.8, 7.6, 3.0, true);    // Navy vanity
+        addBox(bFixture, 13.7, yUp + 2.8, 4.5, 15.9, yUp + 2.98, 7.7, 3.0, true); // White marble top
+        addBox(bBrass,   15.75, yUp + 4.1, 5.2, 15.92, yUp + 6.3, 7.0, 2.0, true); // Gold-framed mirror
+        addBox(bFixture, 14.2, yUp, 7.8, 15.8, yUp + 1.5, 8.8, 2.0, true);    // Toilet
 
         // ---------------------------------------------------------------------
-        // E. LOWER / GROUND LEVEL INTERIOR (FOYER, STAIRS, GARAGE, GUEST SUITE)
+        // E. FIRST FLOOR INTERIOR (625 SF + GARAGE — EXACT OFFICIAL FLOOR PLAN)
         // ---------------------------------------------------------------------
-        setPart('INT-LOWER-WALLS', 'Lower Level Interior Partition Walls');
-        // Garage west wall (x = 20.0, z = -3.6..+12.0) & Garage north wall (z = -3.6, x = 20.0..39.0)
-        addBox(bIntWall, 19.8, yLo, -3.6, 20.2, yUp - 0.6, 12.0, 6.0, false);
-        addWallWithOpenings(bIntWall, bIntWall, 'Z', -3.6, 20.0, 39.0, yLo, yUp - 0.6, 0.4, [
-          { u0: 32.0, u1: 34.8, v0: yLo, v1: yLo + 6.8, type: 'open' } // Entry-to-Garage doorway
+        setPart('INT-LOWER-WALLS', 'First Floor Interior Walls');
+        // Garage west wall (x = 18.0, z = -3.0..+12.0) & Garage north wall (z = -3.0, x = 18.0..39.0)
+        addBox(bIntWall, 17.8, yLo, -3.0, 18.2, yUp - 0.6, 12.0, 6.0, false);
+        addWallWithOpenings(bIntWall, bIntWall, 'Z', -3.0, 18.0, 39.0, yLo, yUp - 0.6, 0.4, [
+          { u0: 25.0, u1: 27.8, v0: yLo, v1: yLo + 6.8, type: 'open' } // Foyer-to-Garage door
         ]);
-        // Lower Bath walls (x = 14..20, z = 4..12)
-        addWallWithOpenings(bIntWall, bIntWall, 'X', 14.0, 4.0, 12.0, yLo, yUp - 0.6, 0.4, [
-          { u0: 5.0, u1: 7.5, v0: yLo, v1: yLo + 6.8, type: 'open' }
+        // Dividing wall between Guest Suite (NW, -Z) and Kitchenette/Bath (SW, +Z) at z = +0.5
+        addWallWithOpenings(bIntWall, bIntWall, 'Z', 0.5, 0.5, 18.0, yLo, yUp - 0.6, 0.4, [
+          { u0: 1.8, u1: 4.8, v0: yLo, v1: yLo + 7.0, type: 'open' },  // Guest Suite <-> Kitchenette archway (photo 20!)
+          { u0: 13.0, u1: 15.6, v0: yLo, v1: yLo + 7.0, type: 'open' }
         ]);
-        addBox(bIntWall, 14.0, yLo, 3.8, 20.0, yUp - 0.6, 4.2, 6.0, false);
+        // Lower Bath walls (x = 10.0..17.8, z = +5.5..+12.0 — exact floor plan!)
+        addWallWithOpenings(bIntWall, bIntWall, 'X', 10.0, 5.5, 12.0, yLo, yUp - 0.6, 0.4, [
+          { u0: 6.2, u1: 8.6, v0: yLo, v1: yLo + 6.8, type: 'open' }
+        ]);
+        addBox(bIntWall, 10.0, yLo, 5.3, 17.8, yUp - 0.6, 5.7, 6.0, false);
 
-        // Interior Entry Staircase (rises East-to-West from x=28.5 to x=18.5 along z=-11.9..-6.2)
-        setPart('INT-STAIRS-MAIN', 'Main Interior Wood Staircase (Lower Foyer to Upper Level)');
+        // Main Interior Wood Staircase (North wall, rising East-to-West from x=24 to x=16, z=-11.9..-8.8)
+        setPart('INT-STAIRS-MAIN', 'Main Interior Honey-Oak Staircase (Foyer to 2nd Floor)');
         const nSteps = 13;
         for (let i = 0; i < nSteps; i++) {
-          const sx1 = 28.5 - (i * 10.0) / nSteps;
-          const sx0 = 28.5 - ((i + 1) * 10.0) / nSteps;
+          const sx1 = 24.0 - (i * 8.0) / nSteps;
+          const sx0 = 24.0 - ((i + 1) * 8.0) / nSteps;
           const sy1 = yLo + ((i + 1) * (yUp - yLo)) / nSteps;
-          addBox(bWoodBeam, sx0, yLo, -11.8, sx1, sy1, -6.2, 3.0, true);
+          addBox(bHoneyFloor, sx0, yLo, -11.9, sx1, sy1, -8.8, 3.0, true);
         }
 
-        // E1. Lower Guest Suite / 3rd Bedroom (West, x = 0.5..14.0, z = -12.0..+4.0)
-        setPart('INT-GUEST-SUITE', 'Lower Guest Suite / 3rd Bedroom (Patio Access)');
-        addBox(bWoodBeam, 5.0, yLo, -11.8, 10.4, yLo + 3.4, -11.4, 3.0, true);
-        addBox(bBed,      5.1, yLo + 0.5, -11.4, 10.3, yLo + 1.9, -4.8, 4.0, true);
-        addBox(bSofa,     5.2, yLo, 1.2, 11.2, yLo + 1.5, 3.6, 4.0, true);
-        addBox(bSofa,     5.2, yLo + 1.5, 3.0, 11.2, yLo + 2.7, 3.6, 4.0, true);
+        // E1. LOWER KITCHENETTE (Photos 19-20: White Shaker Cabinets, Butcher-Block Counter, White Fridge)
+        setPart('INT-LOWER-KITCHENETTE', 'Lower Kitchenette (White Cabinets, Butcher Block & White Fridge)');
+        addBox(bCabinet, 0.6, yLo, 5.5, 2.8, yLo + 2.9, 11.9, 4.0, true);
+        addBox(bButcher, 0.6, yLo + 2.9, 5.4, 2.95, yLo + 3.08, 11.9, 3.0, true);
+        addBox(bCabinet, 0.6, yLo + 4.8, 5.5, 1.9, yLo + 7.4, 11.9, 4.0, true);
+        addBox(bFixture, 10.5, yLo, 1.4, 13.2, yLo + 5.6, 4.2, 3.0, true); // White fridge (photo 19!)
 
-        // E2. Lower Kitchenette (x = 14.0..19.8, z = -12.0..-2.0)
-        setPart('INT-LOWER-KITCHENETTE', 'Lower Guest Suite Kitchenette');
-        addBox(bCabinet, 14.5, yLo, -11.9, 19.6, yLo + 2.9, -9.8, 4.0, true);
-        addBox(bCounter, 14.4, yLo + 2.9, -11.9, 19.7, yLo + 3.08, -9.65, 4.0, true);
-        addBox(bCabinet, 14.5, yLo + 4.8, -11.9, 19.6, yLo + 7.2, -10.6, 4.0, true);
-        addBox(bMetal,   17.6, yLo, -9.6, 19.6, yLo + 4.8, -7.4, 3.0, true); // Mini/mid fridge
+        // E2. LOWER FULL BATHROOM (Photo 21: Honey-Oak Wood Vanity, Wood Mirror, White Tub/Shower)
+        setPart('INT-LOWER-BATH', 'Lower Full Bathroom (Oak Vanity & Tub/Shower)');
+        addBox(bFixture,  15.0, yLo, 6.0, 17.6, yLo + 1.55, 11.8, 3.0, true); // Tub along east wall
+        addBox(bWoodBeam, 10.8, yLo, 9.6, 13.6, yLo + 2.8, 11.8, 3.0, true);  // Oak vanity
+        addBox(bFixture,  10.7, yLo + 2.8, 9.5, 13.7, yLo + 2.96, 11.8, 3.0, true);
+        addBox(bFixture,  13.8, yLo, 10.0, 15.0, yLo + 1.5, 11.6, 2.0, true); // Toilet
 
-        // E3. Lower Full Bathroom (x = 14.4..19.8, z = +4.2..+12.0)
-        setPart('INT-LOWER-BATH', 'Lower Level Full Bathroom');
-        addBox(bFixture, 14.5, yLo, 9.0, 19.6, yLo + 0.4, 11.9, 3.0, true); // Shower pan
-        addQuad(bGlass, [14.5, yLo + 0.4, 9.0], [18.0, yLo + 0.4, 9.0], [18.0, yLo + 6.8, 9.0], [14.5, yLo + 6.8, 9.0], 3.0, false);
-        addBox(bCabinet, 17.6, yLo, 4.5, 19.6, yLo + 2.8, 8.2, 3.0, true);
-        addBox(bFixture, 14.6, yLo, 4.6, 16.2, yLo + 1.5, 6.2, 2.0, true);
-
-        // E4. 1-Car Garage Details (x = 20.2..38.4, z = -3.2..+12.0)
-        setPart('INT-GARAGE-LAUNDRY', 'Garage Laundry Nook, Workbench & Surfboards');
-        addBox(bFixture,  20.4, yLo, 6.5, 22.8, yLo + 3.2, 9.0, 3.0, true); // Washer
-        addBox(bFixture,  20.4, yLo, 9.2, 22.8, yLo + 3.2, 11.7, 3.0, true); // Dryer
-        addBox(bWoodBeam, 20.4, yLo + 2.8, -3.0, 22.6, yLo + 3.0, 4.5, 3.0, true); // Workbench
-        // Two Outer Sunset surfboards leaning on the south garage wall!
-        addBox(bCopper,   26.0, yLo + 0.2, 11.4, 27.6, yLo + 6.8, 11.7, 2.0, true);
-        addBox(bTerracotta, 28.0, yLo + 0.2, 11.4, 29.4, yLo + 6.2, 11.7, 2.0, true);
+        // E3. 1-CAR GARAGE LAUNDRY (Back-west wall: x = 18.4..21.2, z = 4..11 — exact floor plan!)
+        setPart('INT-GARAGE-LAUNDRY', '1-Car Garage — Washer/Dryer & Water Heater');
+        addBox(bFixture,  18.4, yLo, 5.2, 21.0, yLo + 3.2, 7.8, 3.0, true);  // Washer
+        addBox(bFixture,  18.4, yLo, 8.2, 21.0, yLo + 3.2, 10.8, 3.0, true); // Dryer
+        addBox(bMetal,    18.4, yLo, 2.2, 20.6, yLo + 5.4, 4.4, 3.0, true);  // Water heater
 
         // ---------------------------------------------------------------------
-        // F. THREE-LEVEL LANDSCAPED BACKYARD (66 FT DEEP, WEST TOWARD OCEAN BEACH)
+        // F. THREE-LEVEL BACKYARD (EXACT 2020 FLOOR PLAN & PHOTOS 22-28!)
         // ---------------------------------------------------------------------
-        // F1. UPPER REDWOOD DECK (x = rearX-11.5..rearX, z = -12.1..+12.1, y = 8.8)
-        const uDeckX0 = isRearExp ? -16.5 : -11.5;
-        setPart('EXT-UPPER-DECK', 'Upper Redwood Deck (Off Ocean-View Bedrooms)');
-        addBox(bDeck, uDeckX0, 8.35, -12.2, rearX, 8.85, 12.2, 5.0, true);
-        // Deck support posts
-        for (const pz of [-11.8, -4.0, 4.0, 11.8]) {
-          addBox(bWoodBeam, uDeckX0 + 0.3, 0.2, pz - 0.25, uDeckX0 + 0.8, 8.35, pz + 0.25, 3.0, true);
+        // F1. UPPER REDWOOD DECK (North half: x = rearX-8.5..rearX, z = -12.2..+3.5, y = 8.8)
+        const uDeckX0 = isRearExp ? -16.5 : -8.5;
+        setPart('EXT-UPPER-DECK', 'Upper Redwood Deck w/ Built-In Bench & Picket Railing');
+        addBox(bDeck, uDeckX0, 8.35, -12.2, rearX, 8.85, 3.5, 5.0, true);
+        // Support posts
+        for (const pz of [-11.8, -4.0, 3.2]) {
+          addBox(bWoodBeam, uDeckX0 + 0.3, 0.8, pz - 0.25, uDeckX0 + 0.8, 8.35, pz + 0.25, 3.0, true);
         }
-        // Deck wooden railing (west & north sides, south side opens to stairs)
-        addBox(bWoodBeam, uDeckX0, 11.8, -12.2, uDeckX0 + 0.3, 12.05, 8.2, 3.0, true);
-        addBox(bWoodBeam, uDeckX0, 11.8, -12.2, rearX, 12.05, -11.9, 3.0, true);
-        for (let z = -11.8; z <= 8.0; z += 1.2) {
-          addBox(bWoodBeam, uDeckX0 + 0.08, 8.85, z - 0.05, uDeckX0 + 0.22, 11.8, z + 0.05, 2.0, false);
+        // Built-in wooden bench along house wall (exact photo 22 & floor plan!)
+        addBox(bDeck, rearX - 2.0, 8.85, -11.6, rearX - 0.1, 10.35, -3.5, 3.0, true);
+        // Picket railing along West & North edges of Upper Deck
+        addBox(bWoodBeam, uDeckX0, 11.8, -12.2, uDeckX0 + 0.28, 12.05, 3.5, 3.0, true);
+        addBox(bWoodBeam, uDeckX0, 11.8, -12.2, rearX, 12.05, -11.92, 3.0, true);
+        for (let z = -11.8; z <= 3.2; z += 0.9) {
+          addBox(bWoodBeam, uDeckX0 + 0.08, 8.85, z - 0.05, uDeckX0 + 0.20, 11.8, z + 0.05, 2.0, false);
         }
-        // Exterior redwood stairs descending from Upper Deck to Lower Patio (along south fence z = 8.5..12.0)
-        setPart('EXT-DECK-STAIRS', 'Exterior Redwood Stairs (Upper Deck to Lower Patio)');
+        // Exterior wooden staircase descending straight WEST on south side of upper deck (z = +3.5..+7.8, photos 24/26/27!)
+        setPart('EXT-DECK-STAIRS', 'Exterior Redwood Staircase (Upper Deck to Lower Deck)');
         for (let i = 0; i < 12; i++) {
-          const sx0 = uDeckX0 - (i + 1) * 0.9;
-          const sx1 = uDeckX0 - i * 0.9;
-          const sy = 8.85 - (i + 1) * (8.65 / 12);
-          addBox(bDeck, sx0, sy - 0.22, 8.5, sx1, sy, 12.0, 3.0, true);
-        }
-        // Outdoor lounge chairs on Upper Deck
-        addBox(bSofa, uDeckX0 + 2.0, 8.85, -8.5, uDeckX0 + 5.2, 10.2, -5.0, 3.0, true);
-        addBox(bSofa, uDeckX0 + 2.0, 8.85, -3.5, uDeckX0 + 5.2, 10.2,  0.0, 3.0, true);
-
-        // F2. LOWER-LEVEL FLAGSTONE PATIO + BUILT-IN BBQ (x = -23.5..0.0, y = 0.2)
-        setPart('EXT-LOWER-PATIO', 'Lower-Level Flagstone Patio & Outdoor Dining');
-        addBox(bStone, -23.5, -0.25, -12.3, 0.0, 0.22, 12.3, 6.0, true);
-        // Built-in Stone BBQ Island along North fence (x = -21..-13, z = -11.9..-9.4)
-        setPart('EXT-PATIO-BBQ', 'Built-In Stone BBQ Island & Outdoor Grill');
-        addBox(bStoneFront, -21.0, 0.22, -11.9, -13.0, 3.1, -9.5, 4.0, true);
-        addBox(bCounter,    -21.1, 3.10, -12.0, -12.9, 3.28, -9.35, 3.0, true);
-        addBox(bMetal,      -18.8, 3.28, -11.7, -15.4, 4.35, -9.7, 2.0, true); // Stainless grill hood
-        // Patio outdoor dining table
-        addBox(bWoodBeam, -19.5, 2.4, -3.5, -13.5, 2.65, 1.0, 3.0, true);
-
-        // F3. MIDDLE REDWOOD DECK (Level 2: x = -38.0..-23.5, y = 1.5)
-        setPart('EXT-MIDDLE-DECK', 'Middle Redwood Deck (+1\'-6" EL · Gathering & Firepit)');
-        addBox(bDeck, -38.0, 0.0, -12.3, -23.5, 1.5, 12.3, 5.5, true);
-        // Wide steps from Lower Patio up to Middle Deck
-        addBox(bDeck, -23.5, 0.22, -5.0, -22.2, 0.85, 5.0, 4.0, true);
-        // Firepit & curved lounge seating
-        setPart('EXT-FIREPIT', 'Middle Deck Firepit & Lounge Seating');
-        addBox(bStoneFront, -32.2, 1.5, -2.0, -29.2, 2.8, 1.0, 3.0, true);
-        addBox(bTerracotta, -31.8, 2.8, -1.6, -29.6, 2.95, 0.6, 2.0, false);
-        addBox(bSofa, -35.8, 1.5, -5.5, -33.6, 3.0, 4.5, 4.0, true);
-
-        // F4. REAR UPPER GARDEN TERRACE, GAZEBO & VEG/HERB BEDS (Level 3: x = -66..-38, y = 2.6)
-        setPart('EXT-REAR-GARDEN', 'Upper Rear Garden Terrace (+2\'-7" EL · Lawn & Pathways)');
-        addBox(bGround, -66.0, 0.0, -12.5, -38.0, 2.6, 12.5, 10.0, false);
-        addBox(bWoodBeam, -38.5, 1.5, -12.3, -37.8, 2.7, 12.3, 4.0, true); // Retaining timber wall
-        addBox(bDeck, -38.0, 1.5, -4.0, -36.8, 2.05, 4.0, 4.0, true);     // Step up to Level 3
-
-        // Garden Gazebo (x = -55..-45, z = -5.5..+4.5)
-        setPart('EXT-GAZEBO', 'Backyard Redwood Gazebo (Pitched Roof & Seating)');
-        addBox(bDeck, -55.2, 2.6, -5.7, -44.8, 3.0, 4.7, 4.0, true);
-        for (const gx of [-54.8, -45.2]) for (const gz of [-5.3, 4.3]) {
-          addBox(bWoodBeam, gx - 0.25, 3.0, gz - 0.25, gx + 0.25, 10.6, gz + 0.25, 3.0, true);
-        }
-        // Gazebo fascia & pyramid hipped roof (4 triangles)
-        addBox(bWoodBeam, -55.4, 10.4, -5.9, -44.6, 11.0, 4.9, 4.0, true);
-        const gPeak = [-50.0, 14.2, -0.5];
-        addTri(bRoof, [-56.0, 10.8, -6.5], [-44.0, 10.8, -6.5], gPeak, 5.0);
-        addTri(bRoof, [-44.0, 10.8, -6.5], [-44.0, 10.8,  5.5], gPeak, 5.0);
-        addTri(bRoof, [-44.0, 10.8,  5.5], [-56.0, 10.8,  5.5], gPeak, 5.0);
-        addTri(bRoof, [-56.0, 10.8,  5.5], [-56.0, 10.8, -6.5], gPeak, 5.0);
-        // Gazebo bench
-        addBox(bWoodBeam, -54.2, 3.0, -4.8, -52.2, 4.6, 3.8, 3.0, true);
-
-        // Raised Vegetable & Herb Garden Beds (North & South sunny borders)
-        setPart('EXT-VEG-GARDEN', 'Raised Cedar Vegetable & Herb Garden Beds');
-        for (const gz0 of [-11.8, 8.2]) {
-          addBox(bWoodBeam, -64.0, 2.6, gz0, -44.0, 4.1, gz0 + 3.4, 4.0, true);
-          addBox(bSoil,     -63.7, 3.9, gz0 + 0.25, -44.3, 4.15, gz0 + 3.15, 4.0, false);
-          for (let px = -62.5; px <= -45.5; px += 3.0) {
-            addBox(bFoliage, px - 0.9, 4.1, gz0 + 0.7, px + 0.9, 5.4, gz0 + 2.7, 3.0, false);
+          const sx1 = uDeckX0 - i * 1.15;
+          const sx0 = sx1 - 1.15;
+          const sy = 8.85 - (i + 1) * (8.05 / 12);
+          addBox(bDeck, sx0, sy - 0.22, 3.5, sx1, sy, 7.6, 3.0, true);
+          // Stair handrail posts
+          if (i % 3 === 0) {
+            addBox(bWoodBeam, sx0, sy, 3.5, sx0 + 0.2, sy + 3.0, 3.7, 2.0, false);
+            addBox(bWoodBeam, sx0, sy, 7.4, sx0 + 0.2, sy + 3.0, 7.6, 2.0, false);
           }
         }
-        // Rear ornamental trees along west fence
-        setPart('EXT-GARDEN-TREES', 'Backyard Perimeter Trees & Shrubs');
-        for (const tz of [-8.5, 0.0, 8.5]) {
-          addBox(bWoodBeam, -64.4, 2.6, tz - 0.3, -63.8, 7.5, tz + 0.3, 2.0, false);
-          addBox(bFoliage,  -65.8, 6.8, tz - 2.6, -61.8, 12.8, tz + 2.6, 4.0, false);
+
+        // F2. LOWER REDWOOD DECK (Full width: x = -25.0..0.0, z = -12.2..+12.2, y = 0.8 — photos 23/24/27!)
+        setPart('EXT-LOWER-DECK', 'Lower Full-Width Redwood Deck (Dining & Sun Loungers)');
+        addBox(bDeck, -25.0, 0.0, -12.3, 0.0, 0.85, 12.3, 5.5, true);
+        // Steps down from Lower Deck (South side) to Vegetable Garden Paver Patio
+        addBox(bDeck, -26.8, 0.22, 2.5, -25.0, 0.55, 8.5, 4.0, true);
+
+        // F3. MIDDLE LEVEL — VEGETABLE GARDEN & TERRACOTTA PAVER PATIO (x = -46.0..-25.0, y = 0.2 — photos 23/25/26!)
+        setPart('EXT-VEG-PATIO', 'Terracotta Paver Patio & Raised Vegetable/Herb Garden');
+        addBox(bPavers, -46.0, -0.25, -12.3, -25.0, 0.22, 12.3, 5.5, true);
+        // Long raised cedar vegetable planter along South fence (z = +8.0..+11.8) + 6 square planter beds (exact floor plan!)
+        setPart('EXT-VEG-BEDS', 'Raised Cedar Vegetable & Herb Planter Boxes');
+        addBox(bWoodBeam, -44.5, 0.22, 8.0, -28.0, 1.85, 11.8, 4.0, true);
+        addBox(bSoil,     -44.2, 1.65, 8.25, -28.3, 1.90, 11.55, 4.0, false);
+        for (let px = -43.0; px <= -29.5; px += 2.6) {
+          addBox(bFoliage, px - 0.8, 1.85, 8.8, px + 0.8, 3.0, 11.0, 3.0, false);
+        }
+        for (const bx of [-42.5, -36.8, -31.2]) for (const bz of [3.2, -1.6]) {
+          addBox(bWoodBeam, bx - 1.8, 0.22, bz - 1.6, bx + 1.8, 1.25, bz + 1.6, 3.0, true);
+          addBox(bSoil,     bx - 1.6, 1.1,  bz - 1.4, bx + 1.6, 1.28, bz + 1.4, 3.0, false);
+          addBox(bFoliage,  bx - 1.0, 1.25, bz - 0.9, bx + 1.0, 2.3,  bz + 0.9, 3.0, false);
+        }
+        // Lush shrubs along North fence (z = -11.8..-8.5)
+        for (let sx = -44.0; sx <= -27.0; sx += 3.5) {
+          addBox(bFoliage, sx - 1.4, 0.22, -11.8, sx + 1.4, 2.6, -8.8, 3.0, false);
         }
 
-        // Redwood Perimeter Backyard Fences (6 ft tall along N, S, W parcel lines)
+        // F4. REAR LEVEL — FLAGSTONE PATIO, WRAP-AROUND CEDAR BENCH & ORANGE SHADE SAIL (x = -66..-46, y = 2.4 — photo 28!)
+        setPart('EXT-REAR-PATIO', 'Upper Rear Flagstone Patio & Wrap-Around Cedar Seating');
+        addBox(bStone, -66.0, 0.0, -12.3, -46.0, 2.4, 12.3, 6.0, true);
+        // Retaining wall & steps on North side (z = -11.8..-8.0) rising from Veg Patio to Rear Patio
+        addBox(bWoodBeam, -46.4, 0.22, -8.0, -45.8, 2.5, 12.3, 4.0, true);
+        for (let i = 0; i < 4; i++) {
+          addBox(bDeck, -46.0 - i * 1.1, 0.22 + i * 0.55, -11.8, -44.9 - i * 1.1, 0.77 + i * 0.55, -8.0, 3.0, true);
+        }
+        // Wrap-around horizontal cedar wood bench seating along West back fence & corners (photo 28 & floor plan!)
+        addBox(bDeck, -65.5, 2.4, -11.8, -62.5, 3.9, 11.8, 4.0, true);  // West rear bench
+        addBox(bDeck, -65.5, 3.9, -12.0, -64.8, 6.2, 12.0, 4.0, true);  // Cedar slatted backrest
+        addBox(bDeck, -62.5, 2.4, -11.8, -56.0, 3.9, -9.2, 4.0, true);  // North wing bench
+        addBox(bDeck, -62.5, 2.4,   9.2, -56.0, 3.9, 11.8, 4.0, true);  // South wing bench
+        // Terracotta-orange triangular shade sail overhead (exact photo 28!)
+        setPart('EXT-SHADE-SAIL', 'Terracotta-Orange Backyard Shade Sail');
+        addTri(bShadeSail, [-65.0, 10.6, -11.5], [-65.0, 10.6, 6.0], [-49.0, 9.8, -3.5], 6.0);
+        addTri(bShadeSail, [-65.0, 10.6, 6.0], [-65.0, 10.6, -11.5], [-49.0, 9.8, -3.5], 6.0);
+        // Rear garden trees along back/side fences
+        for (const tz of [-9.5, 9.5]) {
+          addBox(bWoodBeam, -64.5, 2.4, tz - 0.3, -63.9, 8.2, tz + 0.3, 2.0, false);
+          addBox(bFoliage,  -66.2, 7.2, tz - 2.8, -61.5, 13.6, tz + 2.8, 4.0, false);
+        }
+
+        // 6-ft Redwood Perimeter Backyard Fences
         setPart('EXT-FENCES', '6-ft Redwood Backyard Perimeter Fences');
         addBox(bFence, -66.0, 0.0, -12.55, 0.0, 8.6, -12.35, 6.0, true);
         addBox(bFence, -66.0, 0.0,  12.35, 0.0, 8.6,  12.55, 6.0, true);
         addBox(bFence, -66.1, 2.4, -12.55, -65.9, 8.8, 12.55, 6.0, true);
 
         // ---------------------------------------------------------------------
-        // G. OPTION A — OCEAN-VIEW ROOF DECK (When designMode === 'roofDeck')
+        // G. TOGGLEABLE STAGED 2020 LISTING FURNITURE (showFurniture === true)
+        // ---------------------------------------------------------------------
+        if (showFurniture) {
+          // G1. Entry Foyer (Photos 01-02): Black X-Console Table, Arched Mirror, Potted Plant, Runner Rug
+          setPart('FURN-FOYER', 'Entry Foyer — Black X-Console Table, Arched Mirror & Rug');
+          addBox(bRug,       26.0, yLo + 0.01, -9.8, 37.5, yLo + 0.04, -5.0, 4.0, false);
+          addBox(bBlackTrim, 31.2, yLo + 2.55, -11.8, 36.2, yLo + 2.75, -10.3, 3.0, true); // Console top
+          addBox(bBlackTrim, 31.5, yLo, -11.6, 31.8, yLo + 2.55, -10.5, 2.0, false);
+          addBox(bBlackTrim, 35.6, yLo, -11.6, 35.9, yLo + 2.55, -10.5, 2.0, false);
+          addBox(bBlackTrim, 32.5, yLo + 3.2, -11.95, 34.9, yLo + 6.4, -11.82, 2.0, true); // Arched mirror
+          addBox(bFoliage,   37.2, yLo + 1.0, -11.8, 38.6, yLo + 5.2, -10.4, 3.0, false);  // Tall foyer plant
+
+          // G2. Living Room (Photos 03-05): Charcoal Sofa, 2 Navy Velvet Armchairs, Glass/Wire Coffee Table, Cream Chair, Rug
+          setPart('FURN-LIVING', 'Living Room — Charcoal Sofa, 2 Navy Armchairs & Glass/Wire Coffee Table');
+          addBox(bRug,        27.5, yUp + 0.01, -10.2, 38.5, yUp + 0.04, -1.6, 5.0, false);
+          // Charcoal 3-seat sofa along North wall (z = -11.8..-8.8)
+          addBox(bCharcoal,   29.2, yUp + 0.2, -11.7, 36.8, yUp + 1.5, -8.8, 4.0, true);
+          addBox(bCharcoal,   29.2, yUp + 1.5, -11.7, 36.8, yUp + 2.8, -10.9, 4.0, true);
+          // End tables & lamps
+          addBox(bWoodBeam,   27.4, yUp, -11.5, 29.0, yUp + 2.0, -9.8, 2.0, true);
+          addBox(bCreamUph,   27.8, yUp + 2.8, -11.1, 28.6, yUp + 3.8, -10.2, 2.0, false);
+          // Round glass-and-wire coffee table
+          addBox(bBlackTrim,  31.6, yUp, -7.2, 34.8, yUp + 1.35, -4.4, 2.0, true);
+          addBox(bOceanGlass, 31.5, yUp + 1.35, -7.3, 34.9, yUp + 1.44, -4.3, 2.0, false);
+          // Two Navy Velvet Accent Armchairs facing the bay window (photo 03/05)
+          addBox(bNavyFabric, 35.6, yUp + 0.2, -7.8, 38.2, yUp + 1.5, -5.2, 3.0, true);
+          addBox(bNavyFabric, 37.5, yUp + 1.5, -7.8, 38.2, yUp + 2.8, -5.2, 3.0, true);
+          addBox(bNavyFabric, 35.6, yUp + 0.2, -4.4, 38.2, yUp + 1.5, -1.8, 3.0, true);
+          addBox(bNavyFabric, 37.5, yUp + 1.5, -4.4, 38.2, yUp + 2.8, -1.8, 3.0, true);
+          // Cream accent chair on west side of living room
+          addBox(bCreamUph,   26.5, yUp + 0.2, -5.2, 29.0, yUp + 1.5, -2.8, 3.0, true);
+          addBox(bCreamUph,   26.5, yUp + 1.5, -5.2, 27.2, yUp + 2.8, -2.8, 3.0, true);
+
+          // G3. Kitchen Peninsula Barstools (3 wood-top stools — photos 05/06)
+          setPart('FURN-BARSTOOLS', 'Kitchen Peninsula — 3 Wood-Top Barstools');
+          for (const sx of [23.8, 25.8, 27.8]) {
+            addBox(bBlackTrim, sx - 0.5, yUp, -1.5, sx + 0.5, yUp + 2.0, -0.5, 2.0, false);
+            addBox(bWoodBeam,  sx - 0.6, yUp + 2.0, -1.6, sx + 0.6, yUp + 2.2, -0.4, 2.0, true);
+          }
+
+          // G4. Dining Area (Photos 09-11): Marble-Top Dining Table, 6 Cream Chairs, Round Gold Mirror
+          setPart('FURN-DINING', 'Dining Area — Marble-Top Table, 6 Cream Chairs & Gold Mirror');
+          addBox(bFixture,  30.6, yUp + 2.4, 4.4, 36.8, yUp + 2.62, 7.6, 4.0, true);
+          for (const cx of [31.0, 36.4]) for (const cz of [4.7, 7.3]) {
+            addBox(bBlackTrim, cx - 0.12, yUp, cz - 0.12, cx + 0.12, yUp + 2.4, cz + 0.12, 2.0, false);
+          }
+          for (const cx of [31.5, 33.7, 35.9]) {
+            addBox(bCreamUph, cx - 0.7, yUp, 3.0, cx + 0.7, yUp + 1.6, 4.2, 2.0, true);
+            addBox(bCreamUph, cx - 0.7, yUp, 7.8, cx + 0.7, yUp + 1.6, 9.0, 2.0, true);
+          }
+          addBox(bBrass, 32.5, yUp + 4.2, 11.82, 35.0, yUp + 6.7, 11.96, 2.0, true); // Round gold dining mirror
+
+          // G5. Primary Bedroom — SW (Photos 12-13): White Tufted Upholstered Bed, Gray Bedding, 2 Light-Wood Nightstands
+          setPart('FURN-PRIMARY', 'Primary Bedroom (SW) — White Tufted Bed, Nightstands & Rug');
+          addBox(bRug,      2.5, yUp + 0.01, 3.8, 10.5, yUp + 0.04, 11.6, 4.0, false);
+          addBox(bCreamUph, 3.8, yUp, 11.2, 9.4, yUp + 4.2, 11.8, 3.0, true);     // White tufted headboard
+          addBox(bCreamUph, 3.9, yUp + 0.4, 4.8, 9.3, yUp + 1.6, 11.2, 3.0, true);
+          addBox(bCharcoal, 4.1, yUp + 1.6, 5.0, 9.1, yUp + 2.15, 10.2, 3.0, true); // Charcoal duvet
+          addBox(bButcher,  1.8, yUp, 10.2, 3.5, yUp + 2.0, 11.8, 2.0, true);     // Nightstand W
+          addBox(bButcher,  9.6, yUp, 10.2, 11.2, yUp + 2.0, 11.8, 2.0, true);    // Nightstand E
+
+          // G6. Bedroom 2 — NW (Photos 14-15): Cream Upholstered Bed, Teal Pillows, Gold Mirror, Desk
+          setPart('FURN-BED2', 'Bedroom 2 (NW) — Cream Bed, Gold Mirror & Ocean-View Desk');
+          addBox(bRug,      2.5, yUp + 0.01, -11.5, 10.5, yUp + 0.04, -4.0, 4.0, false);
+          addBox(bCreamUph, 4.0, yUp, -11.8, 9.2, yUp + 3.8, -11.4, 3.0, true);
+          addBox(bCreamUph, 4.1, yUp + 0.5, -11.4, 9.1, yUp + 2.0, -5.0, 4.0, true);
+          addBox(bTeal,     4.6, yUp + 2.0, -11.2, 8.6, yUp + 2.6, -10.2, 2.0, false); // Teal accent pillows
+          addBox(bBrass,    5.6, yUp + 4.4, -11.95, 7.6, yUp + 6.4, -11.82, 2.0, true); // Gold mirror
+          addBox(bButcher,  2.2, yUp, -11.8, 3.8, yUp + 1.9, -10.2, 2.0, true);
+          addBox(bWoodBeam, 1.0, yUp + 2.3, -4.0, 3.0, yUp + 2.5, -0.8, 2.0, true); // Desk
+
+          // G7. Lower Guest Suite (Photos 17-18): Charcoal Upholstered Bed, Writing Desk & Chair, Navy Pouf
+          setPart('FURN-GUEST', 'Lower Guest Suite — Charcoal Bed, Desks & Navy Pouf');
+          addBox(bRug,        3.0, yLo + 0.01, -11.4, 12.5, yLo + 0.04, -2.5, 4.0, false);
+          addBox(bCharcoal,   5.2, yLo, -11.8, 10.4, yLo + 3.6, -11.4, 3.0, true);
+          addBox(bCreamUph,   5.3, yLo + 0.5, -11.4, 10.3, yLo + 2.0, -5.0, 4.0, true);
+          addBox(bWoodBeam,   1.4, yLo + 2.3, -11.6, 3.6, yLo + 2.5, -7.2, 2.0, true); // Desk
+          addBox(bCreamUph,   3.6, yLo, -10.2, 5.0, yLo + 1.6, -8.8, 2.0, true);       // White desk chair
+          addBox(bNavyFabric, 2.4, yLo, -4.6, 4.0, yLo + 1.2, -3.0, 2.0, true);        // Navy pouf
+
+          // G8. Lower Kitchenette Bistro Table & 2 Chairs (Photos 19-20)
+          setPart('FURN-KITCHENETTE', 'Lower Kitchenette — White Bistro Table & 2 Chairs');
+          addBox(bFixture,   6.0, yLo + 2.4, 3.0, 8.6, yLo + 2.55, 5.6, 2.0, true);
+          addBox(bBlackTrim, 7.2, yLo, 4.2, 7.4, yLo + 2.4, 4.4, 1.0, false);
+          addBox(bCharcoal,  4.8, yLo, 3.6, 5.8, yLo + 1.5, 4.8, 2.0, true);
+          addBox(bCharcoal,  8.8, yLo, 3.6, 9.8, yLo + 1.5, 4.8, 2.0, true);
+
+          // G9. Backyard Outdoor Furniture (Photos 23, 24, 28):
+          // Lower Deck: Round glass patio dining table + 6 chairs (North) & 2 woven chaise loungers (South)
+          setPart('FURN-OUTDOOR-DECK', 'Lower Deck — Glass Dining Table (6 Chairs) & 2 Woven Chaise Loungers');
+          addBox(bOceanGlass, -17.5, 3.15, -8.5, -12.5, 3.25, -3.5, 3.0, true);
+          addBox(bBlackTrim,  -15.2, 0.85, -6.2, -14.8, 3.15, -5.8, 2.0, false);
+          for (const [cx, cz] of [[-18.2,-6.0],[-11.8,-6.0],[-16.6,-9.2],[-13.4,-9.2],[-16.6,-2.8],[-13.4,-2.8]]) {
+            addBox(bButcher, cx - 0.75, 0.85, cz - 0.75, cx + 0.75, 2.35, cz + 0.75, 2.0, true);
+          }
+          // Two woven chaise loungers with cream cushions (clear of exterior stairs, photo 23/24)
+          for (const [lx0, lx1, lz] of [[-18.0, -12.0, 0.2], [-14.0, -8.0, 8.6]]) {
+            addBox(bWoodBeam, lx0, 0.85, lz, lx1, 1.85, lz + 2.5, 3.0, true);
+            addBox(bCreamUph, lx0 + 0.2, 1.85, lz + 0.15, lx1 - 0.2, 2.25, lz + 2.35, 3.0, true);
+          }
+          // Rear Patio Charcoal L-Sectional Sofa with Teal Pillows (Photo 28!)
+          setPart('FURN-REAR-PATIO', 'Rear Patio — Charcoal Outdoor L-Sectional Sofa w/ Teal Pillows');
+          addBox(bCharcoal, -60.5, 2.4, -8.5, -57.5, 3.9, 1.5, 4.0, true);
+          addBox(bCharcoal, -60.5, 2.4, -8.5, -52.5, 3.9, -5.5, 4.0, true);
+          addBox(bTeal,     -59.8, 3.9, -7.8, -58.2, 4.8, -6.2, 2.0, false);
+          addBox(bTeal,     -59.8, 3.9, -2.5, -58.2, 4.8, -0.9, 2.0, false);
+        }
+
+        // ---------------------------------------------------------------------
+        // H. OPTION A — OCEAN-VIEW ROOF DECK (When designMode === 'roofDeck')
         // ---------------------------------------------------------------------
         if (isRoofDeck) {
           setPart('OPT-A-ROOF-DECK', 'Option A — Ocean-View Redwood Roof Deck (+19\'-0" EL)', { isRoof: true });
           addBox(bDeck, 2.0, yRoof, -10.5, 29.0, yRoof + 0.45, 10.5, 5.0, true);
-          // Glass wind-screen railing around perimeter
           const gy0 = yRoof + 0.45, gy1 = yRoof + 4.1;
-          addBox(bMetal, 2.0, gy1 - 0.12, -10.5, 2.15, gy1, 10.5, 2.0, true);
-          addBox(bMetal, 2.0, gy1 - 0.12, -10.5, 29.0, gy1, -10.35, 2.0, true);
-          addBox(bMetal, 2.0, gy1 - 0.12,  10.35, 29.0, gy1, 10.5, 2.0, true);
-          addBox(bMetal, 28.85, gy1 - 0.12, -10.5, 29.0, gy1, 10.5, 2.0, true);
+          addBox(bBlackTrim, 2.0, gy1 - 0.12, -10.5, 2.15, gy1, 10.5, 2.0, true);
+          addBox(bBlackTrim, 2.0, gy1 - 0.12, -10.5, 29.0, gy1, -10.35, 2.0, true);
+          addBox(bBlackTrim, 2.0, gy1 - 0.12,  10.35, 29.0, gy1, 10.5, 2.0, true);
+          addBox(bBlackTrim, 28.85, gy1 - 0.12, -10.5, 29.0, gy1, 10.5, 2.0, true);
           addQuad(bOceanGlass, [2.05, gy0, -10.4], [2.05, gy0, 10.4], [2.05, gy1 - 0.12, 10.4], [2.05, gy1 - 0.12, -10.4], 4.0, false);
           addQuad(bOceanGlass, [2.05, gy0, -10.4], [28.9, gy0, -10.4], [28.9, gy1 - 0.12, -10.4], [2.05, gy1 - 0.12, -10.4], 4.0, false);
           addQuad(bOceanGlass, [2.05, gy0,  10.4], [28.9, gy0,  10.4], [28.9, gy1 - 0.12,  10.4], [2.05, gy1 - 0.12,  10.4], 4.0, false);
-          // Skylit stair access penthouse over stairwell
           setPart('OPT-A-PENTHOUSE', 'Option A — Roof Deck Stair Penthouse', { isRoof: true });
-          addBox(bShingleExt, 18.5, yRoof, -11.2, 28.0, yRoof + 7.4, -5.8, 5.0, true);
-          addBox(bRoof,       18.2, yRoof + 7.4, -11.5, 28.3, yRoof + 7.9, -5.5, 5.0, true);
-          addQuad(bOceanGlass, [18.45, yRoof + 0.45, -10.4], [18.45, yRoof + 0.45, -6.6], [18.45, yRoof + 6.8, -6.6], [18.45, yRoof + 6.8, -10.4], 3.0, false);
-          // Roof deck lounge sectional facing West toward Ocean Beach!
-          addBox(bSofa, 10.0, gy0, -4.5, 13.0, gy0 + 1.5, 5.5, 4.0, true);
-          addBox(bSofa, 12.2, gy0 + 1.5, -4.5, 13.0, gy0 + 2.8, 5.5, 4.0, true);
-          addBox(bWoodBeam, 6.2, gy0, -2.5, 8.8, gy0 + 1.3, 3.5, 3.0, true);
+          addBox(bShingleExt, 16.0, yRoof, -11.5, 24.5, yRoof + 7.4, -7.2, 5.0, true);
+          addBox(bRoof,       15.7, yRoof + 7.4, -11.8, 24.8, yRoof + 7.9, -6.9, 5.0, true);
+          if (showFurniture) {
+            addBox(bCharcoal, 10.0, gy0, -4.5, 13.0, gy0 + 1.5, 5.5, 4.0, true);
+            addBox(bCharcoal, 12.2, gy0 + 1.5, -4.5, 13.0, gy0 + 2.8, 5.5, 4.0, true);
+            addBox(bWoodBeam, 6.2, gy0, -2.5, 8.8, gy0 + 1.3, 3.5, 3.0, true);
+          }
         }
 
         // ---------------------------------------------------------------------
-        // H. FLANKING OUTER SUNSET CONTEXT NEIGHBORS (2043 & 2051 44th Ave)
+        // I. FLANKING OUTER SUNSET CONTEXT NEIGHBORS (2043 & 2051 44th Ave)
         // ---------------------------------------------------------------------
         if (showNeighbors) {
-          // North Neighbor: 2043 44th Ave (z = -37.5..-12.6, beige stucco + hipped front rooflet)
           setPart('CTX-NEIGHBOR-2043', 'Context Neighbor — 2043 44th Ave (North)');
           addBox(bNeighborN, 0.5, 0.0, -37.5, 39.2, 18.8, -12.6, 8.0, true);
-          addBox(bNeighborN, 39.2, 0.0, -37.5, 40.6, 18.8, -24.5, 8.0, true); // Front bay
+          addBox(bNeighborN, 39.2, 0.0, -37.5, 40.6, 18.8, -24.5, 8.0, true);
           addBox(bNeighborRf, 0.5, 18.8, -37.5, 40.6, 19.6, -12.6, 8.0, false);
-          // South Neighbor: 2051 44th Ave (z = +12.6..+37.5, cream stucco + front gable)
           setPart('CTX-NEIGHBOR-2051', 'Context Neighbor — 2051 44th Ave (South)');
           addBox(bNeighborS, 1.5, 0.0, 12.6, 40.0, 18.8, 37.5, 8.0, true);
           addBox(bNeighborRf, 1.5, 18.8, 12.6, 40.0, 19.6, 37.5, 8.0, false);
-          // Context neighbor front garage doors & windows (subtle architectural cues)
-          addBox(bGarageDoor, 39.22, 0.1, -23.0, 39.32, 7.4, -14.2, 4.0, false);
-          addBox(bGarageDoor, 40.02, 0.1,  26.5, 40.12, 7.4,  35.5, 4.0, false);
+          addBox(bCreamUph, 39.22, 0.1, -23.0, 39.32, 7.4, -14.2, 4.0, false);
+          addBox(bCreamUph, 40.02, 0.1,  26.5, 40.12, 7.4,  35.5, 4.0, false);
           addQuad(bGlass, [40.65, 11.2, -35.5], [40.65, 11.2, -26.5], [40.65, 16.8, -26.5], [40.65, 16.8, -35.5], 4.0, false);
           addQuad(bGlass, [40.05, 11.2,  14.8], [40.05, 11.2,  23.8], [40.05, 16.8,  23.8], [40.05, 16.8,  14.8], 4.0, false);
         }
@@ -2174,11 +2306,9 @@
           if (!b.bufPos) b.bufPos = gl.createBuffer();
           gl.bindBuffer(gl.ARRAY_BUFFER, b.bufPos);
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.pos), gl.STATIC_DRAW);
-
           if (!b.bufNorm) b.bufNorm = gl.createBuffer();
           gl.bindBuffer(gl.ARRAY_BUFFER, b.bufNorm);
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.norm), gl.STATIC_DRAW);
-
           if (!b.bufUV) b.bufUV = gl.createBuffer();
           gl.bindBuffer(gl.ARRAY_BUFFER, b.bufUV);
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b.uv), gl.STATIC_DRAW);
@@ -2200,7 +2330,6 @@
             p.edgeCount = p.edges.length / 3;
           }
         }
-
         for (const d of doorObjects) {
           for (const sb of d.subBatches) {
             sb.count = sb.pos.length / 3;
@@ -2291,51 +2420,47 @@
       // 6. CAMERA STATE, PRESETS & INSIDE TOUR (2047 44TH AVE)
       // =========================================================================
       const state = {
-        viewMode: 'exterior', // 'exterior' | 'inside'
-        style: 'shingle',     // 'shingle' | 'shaded' | 'ink' | 'wire'
+        viewMode: 'exterior',
+        style: 'shingle',
         liftRoof: false,
         sunAz: 125,
-        // Exterior orbit camera (default: welcoming SE 3/4 view of 44th Ave facade & garden)
         yaw: 1.05,
         pitch: 0.42,
         dist: 88,
         target: [12, 9, 0],
-        // Inside first-person camera
-        fpPos: [34.5, 14.2, -3.5],
-        fpYaw: -Math.PI / 2,
+        fpPos: [36.5, 14.2, -4.5],
+        fpYaw: -Math.PI / 2 + 0.15,
         fpPitch: -0.04,
-        fpFov: 70
+        fpFov: 72
       };
 
       const camView = {
-        yaw: state.yaw,
-        pitch: state.pitch,
-        dist: state.dist,
-        target: [...state.target],
-        fpPos: [...state.fpPos],
-        fpYaw: state.fpYaw,
-        fpPitch: state.fpPitch,
-        fpFov: state.fpFov
+        yaw: state.yaw, pitch: state.pitch, dist: state.dist, target: [...state.target],
+        fpPos: [...state.fpPos], fpYaw: state.fpYaw, fpPitch: state.fpPitch, fpFov: state.fpFov
       };
 
       const EXT_PRESETS = {
         lot:    { yaw: 0.65, pitch: 0.72, dist: 145, target: [-8, 6, 0] },
         iso:    { yaw: 1.05, pitch: 0.42, dist: 88,  target: [12, 9, 0] },
         front:  { yaw: Math.PI / 2, pitch: 0.14, dist: 56, target: [39, 10, 0] },
-        garden: { yaw: -Math.PI / 2 + 0.25, pitch: 0.36, dist: 84, target: [-26, 6, 0] },
+        garden: { yaw: -Math.PI / 2 + 0.28, pitch: 0.38, dist: 76, target: [-22, 6, 0] },
+        patio:  { yaw: -Math.PI / 2 - 0.35, pitch: 0.30, dist: 48, target: [-54, 4, 0] },
         north:  { yaw: 0.0, pitch: 0.25, dist: 92, target: [4, 9, 0] },
         south:  { yaw: Math.PI, pitch: 0.25, dist: 92, target: [4, 9, 0] },
         top:    { yaw: Math.PI / 2, pitch: 1.48, dist: 135, target: [-6, 6, 0] }
       };
 
       const ROOMS = {
-        foyer:   { pos: [35.5, 5.4, -7.2], yaw: -Math.PI / 2, pitch: 0.05, fov: 72 },
-        living:  { pos: [36.5, 14.2, -5.0], yaw: -Math.PI / 2 + 0.22, pitch: -0.04, fov: 72 },
-        kitchen: { pos: [28.0, 14.2, 4.5], yaw: -Math.PI / 2 - 0.18, pitch: -0.06, fov: 74 },
-        primary: { pos: [11.2, 14.2, -6.0], yaw: -Math.PI / 2, pitch: -0.03, fov: 72 },
-        bed2:    { pos: [11.2, 14.2, 6.0], yaw: -Math.PI / 2, pitch: -0.03, fov: 72 },
-        guest:   { pos: [12.5, 5.4, -2.5], yaw: -Math.PI / 2, pitch: -0.03, fov: 74 },
-        garage:  { pos: [35.0, 5.4, 4.5], yaw: -Math.PI / 2, pitch: -0.04, fov: 74 }
+        foyer:       { pos: [37.5, 5.4, -7.2], yaw: -Math.PI / 2, pitch: 0.02, fov: 74 },
+        living:      { pos: [36.5, 14.2, -4.5], yaw: -Math.PI / 2 + 0.22, pitch: -0.05, fov: 74 },
+        kitchen:     { pos: [29.2, 14.2, 5.5], yaw: -Math.PI / 2 - 0.20, pitch: -0.06, fov: 74 },
+        dining:      { pos: [33.5, 14.2, 10.2], yaw: Math.PI + 0.25, pitch: -0.05, fov: 74 },
+        primary:     { pos: [11.2, 14.2, 6.2], yaw: -Math.PI / 2, pitch: -0.04, fov: 74 },
+        bed2:        { pos: [11.2, 14.2, -6.2], yaw: -Math.PI / 2, pitch: -0.04, fov: 74 },
+        bathUp:      { pos: [12.5, 14.2, 5.4], yaw: 0.35, pitch: -0.08, fov: 76 },
+        guest:       { pos: [13.5, 5.4, -6.2], yaw: -Math.PI / 2, pitch: -0.03, fov: 74 },
+        kitchenette: { pos: [7.8, 5.4, 3.2], yaw: -Math.PI / 2 - 0.38, pitch: -0.05, fov: 76 },
+        garage:      { pos: [35.0, 5.4, 4.5], yaw: -Math.PI / 2, pitch: -0.04, fov: 74 }
       };
 
       let anim = null;
@@ -4572,7 +4697,7 @@
 
 
       // =========================================================================
-      // 9. UI BUTTON WIRING, FULLSCREEN API & ZOOMABLE PLAN VIEWER (2047 44TH AVE)
+      // 9. UI BUTTON WIRING, FURNITURE TOGGLE & ZOOMABLE PLAN VIEWER
       // =========================================================================
       const btnViewToggle = document.getElementById('view-toggle');
 
@@ -4590,9 +4715,24 @@
       });
 
       const toggleRoofEl = document.getElementById('toggle-roof');
-      toggleRoofEl.addEventListener('change', (e) => {
-        state.liftRoof = e.target.checked;
-      });
+      toggleRoofEl.addEventListener('change', (e) => { state.liftRoof = e.target.checked; });
+
+      // Staged Listing Furniture Toggle (Top Bar + Options Menu)
+      const toggleFurnitureEl = document.getElementById('toggle-furniture');
+      const btnFurnitureToggle = document.getElementById('btn-furniture-toggle');
+      function setFurnitureVisible(val) {
+        showFurniture = !!val;
+        if (toggleFurnitureEl) toggleFurnitureEl.checked = showFurniture;
+        if (btnFurnitureToggle) {
+          btnFurnitureToggle.textContent = showFurniture ? 'Furniture ✓' : 'Furniture';
+          btnFurnitureToggle.style.color = showFurniture ? '#93c5fd' : '';
+        }
+        buildHouse(currentDesignMode);
+      }
+      if (toggleFurnitureEl) toggleFurnitureEl.addEventListener('change', (e) => setFurnitureVisible(e.target.checked));
+      if (btnFurnitureToggle) btnFurnitureToggle.addEventListener('click', () => setFurnitureVisible(!showFurniture));
+
+      // Context Neighbors Toggle
       const toggleNeighborsEl = document.getElementById('toggle-neighbors');
       const btnNeighborsToggle = document.getElementById('btn-neighbors-toggle');
       function setNeighborsVisible(val) {
@@ -4613,11 +4753,7 @@
 
       const btnDesignToggle = document.getElementById('btn-design-toggle');
       const DESIGN_MODES = ['existing', 'roofDeck', 'rearExp'];
-      const DESIGN_LABELS = {
-        existing: 'Existing',
-        roofDeck: 'Roof Deck',
-        rearExp:  'Rear Exp.'
-      };
+      const DESIGN_LABELS = { existing: 'Existing', roofDeck: 'Roof Deck', rearExp: 'Rear Exp.' };
       let currentDesignMode = 'existing';
       function setDesignMode(mode) {
         currentDesignMode = mode;
@@ -4646,13 +4782,11 @@
         win95Menu.classList.add('hidden');
         win95Menu.querySelectorAll('.w95-open').forEach((el) => el.classList.remove('w95-open'));
       }
-
       btnMainMenu.addEventListener('click', (e) => {
         e.stopPropagation();
         if (win95Menu.classList.contains('hidden')) win95Menu.classList.remove('hidden');
         else closeWin95Menu();
       });
-
       win95Menu.querySelectorAll('.w95-parent').forEach((parentEl) => {
         parentEl.addEventListener('pointerenter', (e) => {
           if (e.pointerType === 'touch') return;
@@ -4671,11 +4805,9 @@
           parentEl.classList.toggle('w95-open', !wasOpen);
         });
       });
-
       document.addEventListener('pointerdown', (e) => {
         if (!menuRoot.contains(e.target)) closeWin95Menu();
       });
-
       document.getElementById('permit-close-btn').addEventListener('click', () => permitModal.classList.add('hidden'));
       permitModal.addEventListener('click', (e) => { if (e.target === permitModal) permitModal.classList.add('hidden'); });
 
@@ -4720,7 +4852,6 @@
       document.getElementById('btn-reload').addEventListener('click', () => {
         window.location.replace(window.location.pathname + '?v=' + Date.now() + window.location.hash);
       });
-
       ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
         document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
       });
@@ -4750,28 +4881,44 @@
         if (!document.fullscreenElement && immersiveFs) setImmersiveFs(false);
       });
 
-      // Architectural Plans Modal
+      // Architectural Plans & Listing Media Modal
       const ALL_PLANS = [
         {
+          id: 'official_floor_plan',
+          title: 'Official 2020 Listing Floor Plan (625 + 975 SF)',
+          source: 'SFAR MLS #508537 · Vanguard Properties (Nov 2020)',
+          desc: 'Scaled 1st Floor (625 SF + Garage), 2nd Floor (975 SF), Upper Deck, Lower Deck, Vegetable Garden & Rear Wrap-Around Patio',
+          src: 'plans/official_2020_floor_plan.jpg',
+          preset: 'top'
+        },
+        {
+          id: 'aerial_ocean',
+          title: 'Aerial Drone View — Ocean Beach & Outer Sunset',
+          source: 'SFAR MLS #508537 · 4 Blocks East of Ocean Beach',
+          desc: 'Elevated aerial view directly over 2047 44th Ave (white/black facade at center) looking west to Ocean Beach',
+          src: 'plans/aerial_ocean_view.jpg',
+          preset: 'lot'
+        },
+        {
           id: 'a101_floors',
-          title: 'A-101 · Upper & Lower Floor Plans',
-          source: '2047 44th Ave · 1,595 SF · 3BR / 2BA',
-          desc: 'Upper open-plan living/dining/kitchen + 2 ocean-view bedrooms; Lower guest suite, kitchenette, full bath & 1-car garage',
+          title: 'A-101 · Architectural Floor Plan Diagram',
+          source: '2047 44th Ave · 1,600 SF · 3BR / 2BA',
+          desc: 'Schematic room layout and architectural notes for upper and lower levels',
           src: 'plans/a101_floors.svg'
         },
         {
           id: 'c101_site',
           title: 'C-101 · Site Parcel & 3-Level Garden',
           source: 'APN 2164-006C · 25\' × 120\' (2,996 SF)',
-          desc: 'Full Outer Sunset lot with 44th Ave driveway, 2 skylights, upper deck, lower BBQ patio, middle deck, gazebo & veg beds',
+          desc: 'Full Outer Sunset parcel dimensions, setbacks, skylights, and 3-level garden',
           src: 'plans/c101_site_garden.svg',
-          preset: 'lot'
+          preset: 'garden'
         },
         {
           id: 'a201_elevations',
           title: 'A-201 · Exterior Elevations (East & West)',
           source: 'SF LiDAR & Street View Verified',
-          desc: '44th Ave olive-tan siding, stacked-stone portico & terracotta parapet crest; West garden & ocean-view facade',
+          desc: 'East 44th Ave street facade & West garden/ocean-view elevation datums',
           src: 'plans/a201_elevations.svg',
           preset: 'front'
         },
@@ -4779,7 +4926,7 @@
           id: 'p101_options',
           title: 'P-101 · Roof Deck & Rear Expansion Options',
           source: 'Conceptual 3D Options Matrix',
-          desc: 'Compare Existing 1946 home vs Option A (Ocean-View Roof Deck) and Option B (8-ft Rear Upper Expansion)',
+          desc: 'Compare Existing 2020 home vs Option A (Ocean-View Roof Deck) and Option B (8-ft Rear Upper Expansion)',
           src: 'plans/p101_options.svg',
           design: 'roofDeck'
         }
@@ -4795,8 +4942,7 @@
       const planBackBtn = document.getElementById('plan-back-btn');
       const planZoomControls = document.getElementById('plan-zoom-controls');
       const planApply3dBtn = document.getElementById('plan-apply-3d-btn');
-      let currentPlan = null;
-      let currentPlanIdx = 0;
+      let currentPlan = null, currentPlanIdx = 0;
       let pScale = 1, pTx = 0, pTy = 0, pDrag = false, pLast = [0, 0];
 
       function updatePlanTransform() {
@@ -4805,7 +4951,9 @@
       function fitPlanImage() {
         const vw = planSingleView.clientWidth || 900;
         const vh = planSingleView.clientHeight || 600;
-        pScale = Math.min((vw - 32) / 1200, (vh - 48) / 820, 1.0);
+        const nw = planSingleImg.naturalWidth || 1200;
+        const nh = planSingleImg.naturalHeight || 820;
+        pScale = Math.min((vw - 32) / nw, (vh - 48) / nh, 1.0);
         pTx = 0; pTy = 0;
         updatePlanTransform();
       }
@@ -4815,8 +4963,8 @@
         planBackBtn.classList.add('hidden');
         planZoomControls.classList.add('hidden');
         planApply3dBtn.classList.add('hidden');
-        planTitleEl.textContent = `2047 44th Ave — Architectural Plans (${ALL_PLANS.length})`;
-        planSubEl.textContent = 'Select a sheet to inspect at full resolution';
+        planTitleEl.textContent = `2047 44th Ave — Plans & Listing Media (${ALL_PLANS.length})`;
+        planSubEl.textContent = 'Select a sheet or photo to inspect at full resolution';
         plansListView.innerHTML = '';
         ALL_PLANS.forEach((p) => {
           const card = document.createElement('button');
@@ -4849,13 +4997,13 @@
         planSingleCaption.textContent = plan.desc;
         planSingleImg.src = plan.src;
         planSingleImg.onload = fitPlanImage;
-        setTimeout(fitPlanImage, 50);
+        setTimeout(fitPlanImage, 60);
       }
       planBackBtn.addEventListener('click', showPlansList);
       document.getElementById('plan-close-btn').addEventListener('click', () => plansModal.classList.add('hidden'));
       plansModal.addEventListener('click', (e) => { if (e.target === plansModal) plansModal.classList.add('hidden'); });
       document.getElementById('plan-zoom-in').addEventListener('click', () => { pScale = Math.min(4, pScale * 1.25); updatePlanTransform(); });
-      document.getElementById('plan-zoom-out').addEventListener('click', () => { pScale = Math.max(0.3, pScale / 1.25); updatePlanTransform(); });
+      document.getElementById('plan-zoom-out').addEventListener('click', () => { pScale = Math.max(0.25, pScale / 1.25); updatePlanTransform(); });
       document.getElementById('plan-zoom-fit').addEventListener('click', fitPlanImage);
       document.getElementById('plan-prev-btn').addEventListener('click', () => {
         showSinglePlan(ALL_PLANS[(currentPlanIdx - 1 + ALL_PLANS.length) % ALL_PLANS.length]);
@@ -4874,7 +5022,7 @@
       });
       planSingleView.addEventListener('wheel', (e) => {
         e.preventDefault();
-        pScale = Math.max(0.3, Math.min(4.5, pScale * (e.deltaY < 0 ? 1.15 : 0.87)));
+        pScale = Math.max(0.25, Math.min(4.5, pScale * (e.deltaY < 0 ? 1.15 : 0.87)));
         updatePlanTransform();
       }, { passive: false });
       planSingleView.addEventListener('pointerdown', (e) => {
@@ -4888,6 +5036,24 @@
         updatePlanTransform();
       });
       window.addEventListener('pointerup', () => { pDrag = false; });
+
+      // Optional URL hash camera preset for quick deep-links (#front, #garden, #patio, #living, #kitchen)
+      const hPreset = (location.hash || '').replace('#', '');
+      if (EXT_PRESETS[hPreset]) {
+        Object.assign(state, EXT_PRESETS[hPreset]);
+        Object.assign(camView, EXT_PRESETS[hPreset]);
+      } else if (ROOMS[hPreset]) {
+        state.viewMode = 'inside';
+        btnViewToggle.textContent = 'Inside';
+        state.fpPos = [...ROOMS[hPreset].pos];
+        state.fpYaw = ROOMS[hPreset].yaw;
+        state.fpPitch = ROOMS[hPreset].pitch;
+        state.fpFov = ROOMS[hPreset].fov;
+        camView.fpPos = [...state.fpPos];
+        camView.fpYaw = state.fpYaw;
+        camView.fpPitch = state.fpPitch;
+        camView.fpFov = state.fpFov;
+      }
 
     })();
   </script>
