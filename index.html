@@ -3081,7 +3081,7 @@
       const CHANGE_SHEET_ID = '1Y0OGs37aYg491-2h7KT5ISewcoANsB4hO5u3Rk5FbVQ';
       const CHANGE_SHEET_URL = `https://docs.google.com/spreadsheets/d/${CHANGE_SHEET_ID}/edit`;
       const LIVE_APP_BASE_URL = 'https://raulsananes.github.io/2047-44th/';
-      const DEFAULT_WEBHOOK_URL = '';
+      const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzAUE7AGsq3iZOOEODrm5fQoeO9vhP22Fx6UJNL3P56wfJ_Wac-cvSJfs-XgjNOQW9ahA/exec';
       const AUTH_STORAGE_KEY = 's44th_auth_v1';
       const QUEUE_STORAGE_KEY = 's44th_changelog_queue_v1';
       const CACHE_STORAGE_KEY = 's44th_sheet_cache_v1';
@@ -3142,7 +3142,7 @@
       }
 
       const CODE_GS_TEMPLATE = [
-        "const PHOTO_FOLDER_ID = '1gHf6AJDV9bBeMHq13yDOKH5YMbDYTux9';",
+        "/** @OnlyCurrentDoc */",
         "const EDITOR_HASHES = {",
         "  '8540ef429a47de3733d2005bf0a703bc771a48838070724b8af9695cc614d3b3': 'Raul',",
         "  '3e1c7acc5b2822f499fd36933f93d05c6f8fdec7f110394c151aa7cda1263b93': 'Jess'",
@@ -3205,11 +3205,11 @@
         "    const id = 'CHG-' + ('000' + nextNum).slice(-3);",
         "    let photoUrl = '';",
         "    if (req.photoBase64) {",
-        "      const folder = DriveApp.getFolderById(PHOTO_FOLDER_ID);",
-        "      const bytes = Utilities.base64Decode(String(req.photoBase64));",
-        "      const blob = Utilities.newBlob(bytes, 'image/jpeg', String(req.photoName || (id + '.jpg')));",
-        "      const file = folder.createFile(blob);",
-        "      photoUrl = file.getUrl();",
+        "      // DriveApp removed so OAuth stays restricted to @OnlyCurrentDoc (this sheet only)",
+        "      photoUrl = 'Photo captured (Drive upload disabled under @OnlyCurrentDoc scope)';",
+        "      ",
+        "      ",
+        "      ",
         "    }",
         "    sheet.appendRow([id, reqTs, who, tgt, String(req.elementLabel||''), String(req.category||'Note'), note || 'Photo reference attached', String(req.viewContext||''), 'Pending', '', '', photoUrl]);",
         "    return _jsonOut({ ok: true, id: id, submittedBy: who, requestedAt: reqTs, status: 'Pending', photoUrl: photoUrl });",
