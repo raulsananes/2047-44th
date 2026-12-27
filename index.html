@@ -216,13 +216,17 @@
           <div class="w95-menu w95-sub">
             <div class="w95-item font-semibold" data-action="open-plan" data-value="official_floor_plan">Official 2020 Listing Floor Plan (625 + 975 SF)</div>
             <div class="w95-item" data-action="open-plan" data-value="aerial_ocean">Aerial Drone Photo — Ocean Beach View</div>
+            <div class="w95-item" data-action="open-plan" data-value="gmaps_sat">Google Maps Satellite (2026)</div>
+            <div class="w95-item" data-action="open-plan" data-value="gmaps_sv">Google Street View (44th Ave)</div>
             <div class="w95-sep"></div>
             <div class="w95-item" data-action="open-plan" data-value="a101_floors">A-101 · Architectural Floor Plans</div>
             <div class="w95-item" data-action="open-plan" data-value="c101_site">C-101 · Site Parcel &amp; 3-Level Garden</div>
             <div class="w95-item" data-action="open-plan" data-value="a201_elevations">A-201 · Exterior Elevations (E/W)</div>
             <div class="w95-item" data-action="open-plan" data-value="p101_options">P-101 · Roof Deck &amp; Rear Expansion</div>
             <div class="w95-sep"></div>
-            <div class="w95-item" data-action="all-plans">Browse All Plans &amp; Media (6)...</div>
+            <div class="w95-item" data-action="all-plans">Browse All Plans &amp; Media (8)...</div>
+            <div class="w95-item" data-action="open-url" data-value="https://www.google.com/maps/place/2047+44th+Ave,+San+Francisco,+CA+94116/@37.748414,-122.503266,55m/data=!3m1!1e3">Open Google Maps Satellite ↗</div>
+            <div class="w95-item" data-action="open-url" data-value="https://www.google.com/maps/@37.74842,-122.50298,3a,75y,270h,92t/data=!3m6!1e1!3m4!1s!2e0!7i16384!8i8192">Open Google Street View ↗</div>
           </div>
         </div>
 
@@ -1088,9 +1092,10 @@
       const bFoliage    = createBatch('foliage',    [0.26, 0.46, 0.24], null, { minLight: 0.45 });
       const bSoil       = createBatch('soil',       [0.34, 0.25, 0.18], null);
       const bAsphalt    = createBatch('asphalt',    [0.26, 0.28, 0.31], null);
-      const bNeighborN  = createBatch('neighborN',  [0.83, 0.79, 0.72], texPlaster, { alpha: 0.82 });
-      const bNeighborS  = createBatch('neighborS',  [0.87, 0.83, 0.74], texPlaster, { alpha: 0.82 });
-      const bNeighborRf = createBatch('neighborRf', [0.60, 0.58, 0.54], texRoof,    { alpha: 0.82 });
+      const bNeighborN  = createBatch('neighborN',  [0.83, 0.79, 0.72], texPlaster, { alpha: 0.84 });
+      const bNeighborS  = createBatch('neighborS',  [0.87, 0.83, 0.74], texPlaster, { alpha: 0.84 });
+      const bNeighborRfN = createBatch('neighborRfN', [0.74, 0.67, 0.58], texRoof, { alpha: 0.86 });
+      const bNeighborRfS = createBatch('neighborRfS', [0.90, 0.91, 0.92], texRoof, { alpha: 0.86 });
       const bOceanGlass = createBatch('oceanGlass', [0.32, 0.58, 0.76], null, { alpha: 0.34, isGlass: true });
       const bShingleOld = createBatch('oldWall', [0.91, 0.88, 0.83], texShingle);
       const bRoof       = createBatch('roof',    [0.80, 0.83, 0.87], texRoof, { isRoof: true });
@@ -2290,10 +2295,10 @@
           setPart('CTX-NEIGHBOR-2043', 'Context Neighbor — 2043 44th Ave (North)');
           addBox(bNeighborN, 0.5, 0.0, -37.5, 39.2, 18.8, -12.6, 8.0, true);
           addBox(bNeighborN, 39.2, 0.0, -37.5, 40.6, 18.8, -24.5, 8.0, true);
-          addBox(bNeighborRf, 0.5, 18.8, -37.5, 40.6, 19.6, -12.6, 8.0, false);
+          addBox(bNeighborRfN, 0.5, 18.8, -37.5, 40.6, 19.6, -12.6, 8.0, false);
           setPart('CTX-NEIGHBOR-2051', 'Context Neighbor — 2051 44th Ave (South)');
           addBox(bNeighborS, 1.5, 0.0, 12.6, 40.0, 18.8, 37.5, 8.0, true);
-          addBox(bNeighborRf, 1.5, 18.8, 12.6, 40.0, 19.6, 37.5, 8.0, false);
+          addBox(bNeighborRfS, 1.5, 18.8, 12.6, 40.0, 19.6, 37.5, 8.0, false);
           addBox(bCreamUph, 39.22, 0.1, -23.0, 39.32, 7.4, -14.2, 4.0, false);
           addBox(bCreamUph, 40.02, 0.1,  26.5, 40.12, 7.4,  35.5, 4.0, false);
           addQuad(bGlass, [40.65, 11.2, -35.5], [40.65, 11.2, -26.5], [40.65, 16.8, -26.5], [40.65, 16.8, -35.5], 4.0, false);
@@ -4836,6 +4841,8 @@
           } else if (action === 'all-plans') {
             showPlansList();
             plansModal.classList.remove('hidden');
+          } else if (action === 'open-url') {
+            window.open(val, '_blank', 'noopener');
           } else if (action === 'permit-table') {
             permitModal.classList.remove('hidden');
           } else if (action === 'open-changelog') {
@@ -4898,6 +4905,22 @@
           desc: 'Elevated aerial view directly over 2047 44th Ave (white/black facade at center) looking west to Ocean Beach',
           src: 'plans/aerial_ocean_view.jpg',
           preset: 'lot'
+        },
+        {
+          id: 'gmaps_sat',
+          title: 'Google Maps Satellite Imagery (2026)',
+          source: 'Google Maps / Vexcel Aerial · 37.74841°N, 122.50327°W',
+          desc: 'Top-down satellite view verifying dark charcoal roof, 2 skylights, 3-level backyard, and flanking neighbors (2043 tan roof & 2051 white roof)',
+          src: 'plans/google_maps_satellite.jpg',
+          preset: 'top'
+        },
+        {
+          id: 'gmaps_sv',
+          title: 'Google Street View — 44th Ave Front Facade',
+          source: 'Google Street View (Apr 2019 · Pre-2020 Repaint)',
+          desc: 'Street-level architectural reference showing projecting front bay, corner piers, barrel-tile parapet crest, garage & flanking neighbors',
+          src: 'plans/google_street_view.jpg',
+          preset: 'front'
         },
         {
           id: 'a101_floors',
