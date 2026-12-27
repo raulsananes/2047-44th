@@ -1764,11 +1764,11 @@
         // ---------------------------------------------------------------------
         // A. SITE, 44TH AVE STREET, SIDEWALK, DRIVEWAY & STREET TREE PLANTER
         // ---------------------------------------------------------------------
-        setPart('SITE-LOT', '2047 44th Ave Parcel (25\' × 120\' · 2,996 SF)', { isGround: true });
+        setPart('DRIVEWAY-LOT', '2047 44th Ave Driveway & Sidewalk (25\' × 120\' Lot)', { isGround: true });
         addBox(bConcrete, 39.0, -0.35, -12.5, 54.0, 0.02, 12.5, 8.0, true);
         addEdge([49.0, 0.04, -12.5], [49.0, 0.04, 12.5]);
         addEdge([54.0, 0.04, -12.5], [54.0, 0.04, 12.5]);
-        setPart('SITE-STREET', '44th Avenue (Outer Sunset)', { isGround: true });
+        setPart('GROUND-STREET', '44th Avenue (Outer Sunset)', { isGround: true });
         addBox(bConcrete, 54.0, -0.35, -40.0, 54.6, 0.02, 40.0, 8.0, false);
         addBox(bAsphalt,  54.6, -0.55, -40.0, 80.0, -0.32, 40.0, 12.0, false);
         addBox(bConcrete, 39.0, -0.35, -40.0, 54.0, 0.02, -12.5, 8.0, false);
@@ -1793,13 +1793,13 @@
         // B. FLOOR SLABS & FLAT ROOF WITH 2 SKYLIGHTS
         // ---------------------------------------------------------------------
         // First Floor Slabs (matched to 2020 photos: concrete garage, travertine foyer, bleached oak guest suite & kitchenette)
-        setPart('STRUCT-LOWER-SLAB', 'First Floor Slabs (Garage, Travertine Foyer & Bleached Oak Guest Suite)');
+        setPart('FLOOR-LOWER-SLAB', 'First Floor (Garage, Travertine Foyer & Bleached Oak Guest Suite)');
         addBox(bConcrete,   18.0, -0.3,  -3.0, 39.0, yLo, 12.5, 8.0, true);  // 1-Car Garage
         addBox(bFoyerTile,  22.0, -0.2, -12.5, 40.5, yLo, -3.0, 4.0, false); // Entry Foyer travertine tile
         addBox(bDriftFloor,  0.0, -0.2, -12.5, 22.0, yLo, 12.5, 6.0, false); // Guest Suite + Kitchenette bleached oak
 
         // Second Floor Warm Honey Oak Hardwood Slab (with stair cutout x=16..24, z=-12.1..-8.6)
-        setPart('STRUCT-UPPER-FLOOR', 'Second Floor Warm Honey Oak Hardwood (+9\'-0")');
+        setPart('FLOOR-UPPER-HARDWOOD', 'Second Floor Warm Honey Oak Hardwood (+9\'-0")');
         addBox(bHoneyFloor, rearX, yUp - 0.55, -12.2, 16.0, yUp, 12.2, 5.5, false);
         addBox(bHoneyFloor, 16.0,  yUp - 0.55,  -8.6, 39.0, yUp, 12.2, 5.5, false);
         addBox(bHoneyFloor, 24.0,  yUp - 0.55, -12.2, 40.3, yUp, -8.6, 5.5, false);
@@ -2160,8 +2160,9 @@
         // ---------------------------------------------------------------------
         if (showFurniture) {
           // G1. Entry Foyer (Photos 01-02): Black X-Console Table, Arched Mirror, Potted Plant, Runner Rug
-          setPart('FURN-FOYER', 'Entry Foyer — Black X-Console Table, Arched Mirror & Rug');
+          setPart('FLOOR-RUG-FOYER', 'Entry Foyer Runner Rug');
           addBox(bRug,       26.0, yLo + 0.01, -9.8, 37.5, yLo + 0.04, -5.0, 4.0, false);
+          setPart('FURN-FOYER', 'Entry Foyer — Black X-Console Table, Arched Mirror & Plant');
           addBox(bBlackTrim, 31.2, yLo + 2.55, -11.8, 36.2, yLo + 2.75, -10.3, 3.0, true); // Console top
           addBox(bBlackTrim, 31.5, yLo, -11.6, 31.8, yLo + 2.55, -10.5, 2.0, false);
           addBox(bBlackTrim, 35.6, yLo, -11.6, 35.9, yLo + 2.55, -10.5, 2.0, false);
@@ -2169,8 +2170,9 @@
           addBox(bFoliage,   37.2, yLo + 1.0, -11.8, 38.6, yLo + 5.2, -10.4, 3.0, false);  // Tall foyer plant
 
           // G2. Living Room (Photos 03-05): Charcoal Sofa, 2 Navy Velvet Armchairs, Glass/Wire Coffee Table, Cream Chair, Rug
-          setPart('FURN-LIVING', 'Living Room — Charcoal Sofa, 2 Navy Armchairs & Glass/Wire Coffee Table');
+          setPart('FLOOR-RUG-LIVING', 'Living Room Area Rug');
           addBox(bRug,        27.5, yUp + 0.01, -10.2, 38.5, yUp + 0.04, -1.6, 5.0, false);
+          setPart('FURN-LIVING', 'Living Room — Charcoal Sofa, 2 Navy Armchairs & Glass/Wire Coffee Table');
           // Charcoal 3-seat sofa along North wall (z = -11.8..-8.8)
           addBox(bCharcoal,   29.2, yUp + 0.2, -11.7, 36.8, yUp + 1.5, -8.8, 4.0, true);
           addBox(bCharcoal,   29.2, yUp + 1.5, -11.7, 36.8, yUp + 2.8, -10.9, 4.0, true);
@@ -2209,8 +2211,9 @@
           addBox(bBrass, 32.5, yUp + 4.2, 11.82, 35.0, yUp + 6.7, 11.96, 2.0, true); // Round gold dining mirror
 
           // G5. Primary Bedroom — SW (Photos 12-13): White Tufted Upholstered Bed, Gray Bedding, 2 Light-Wood Nightstands
-          setPart('FURN-PRIMARY', 'Primary Bedroom (SW) — White Tufted Bed, Nightstands & Rug');
+          setPart('FLOOR-RUG-PRIMARY', 'Primary Bedroom Area Rug');
           addBox(bRug,      2.5, yUp + 0.01, 3.8, 10.5, yUp + 0.04, 11.6, 4.0, false);
+          setPart('FURN-PRIMARY', 'Primary Bedroom (SW) — White Tufted Bed & Nightstands');
           addBox(bCreamUph, 3.8, yUp, 11.2, 9.4, yUp + 4.2, 11.8, 3.0, true);     // White tufted headboard
           addBox(bCreamUph, 3.9, yUp + 0.4, 4.8, 9.3, yUp + 1.6, 11.2, 3.0, true);
           addBox(bCharcoal, 4.1, yUp + 1.6, 5.0, 9.1, yUp + 2.15, 10.2, 3.0, true); // Charcoal duvet
@@ -2218,8 +2221,9 @@
           addBox(bButcher,  9.6, yUp, 10.2, 11.2, yUp + 2.0, 11.8, 2.0, true);    // Nightstand E
 
           // G6. Bedroom 2 — NW (Photos 14-15): Cream Upholstered Bed, Teal Pillows, Gold Mirror, Desk
-          setPart('FURN-BED2', 'Bedroom 2 (NW) — Cream Bed, Gold Mirror & Ocean-View Desk');
+          setPart('FLOOR-RUG-BED2', 'Bedroom 2 Area Rug');
           addBox(bRug,      2.5, yUp + 0.01, -11.5, 10.5, yUp + 0.04, -4.0, 4.0, false);
+          setPart('FURN-BED2', 'Bedroom 2 (NW) — Cream Bed, Gold Mirror & Ocean-View Desk');
           addBox(bCreamUph, 4.0, yUp, -11.8, 9.2, yUp + 3.8, -11.4, 3.0, true);
           addBox(bCreamUph, 4.1, yUp + 0.5, -11.4, 9.1, yUp + 2.0, -5.0, 4.0, true);
           addBox(bTeal,     4.6, yUp + 2.0, -11.2, 8.6, yUp + 2.6, -10.2, 2.0, false); // Teal accent pillows
@@ -2228,8 +2232,9 @@
           addBox(bWoodBeam, 1.0, yUp + 2.3, -4.0, 3.0, yUp + 2.5, -0.8, 2.0, true); // Desk
 
           // G7. Lower Guest Suite (Photos 17-18): Charcoal Upholstered Bed, Writing Desk & Chair, Navy Pouf
-          setPart('FURN-GUEST', 'Lower Guest Suite — Charcoal Bed, Desks & Navy Pouf');
+          setPart('FLOOR-RUG-GUEST', 'Lower Guest Suite Area Rug');
           addBox(bRug,        3.0, yLo + 0.01, -11.4, 12.5, yLo + 0.04, -2.5, 4.0, false);
+          setPart('FURN-GUEST', 'Lower Guest Suite — Charcoal Bed, Desks & Navy Pouf');
           addBox(bCharcoal,   5.2, yLo, -11.8, 10.4, yLo + 3.6, -11.4, 3.0, true);
           addBox(bCreamUph,   5.3, yLo + 0.5, -11.4, 10.3, yLo + 2.0, -5.0, 4.0, true);
           addBox(bWoodBeam,   1.4, yLo + 2.3, -11.6, 3.6, yLo + 2.5, -7.2, 2.0, true); // Desk
@@ -2303,6 +2308,41 @@
           addBox(bCreamUph, 40.02, 0.1,  26.5, 40.12, 7.4,  35.5, 4.0, false);
           addQuad(bGlass, [40.65, 11.2, -35.5], [40.65, 11.2, -26.5], [40.65, 16.8, -26.5], [40.65, 16.8, -35.5], 4.0, false);
           addQuad(bGlass, [40.05, 11.2,  14.8], [40.05, 11.2,  23.8], [40.05, 16.8,  23.8], [40.05, 16.8,  14.8], 4.0, false);
+        }
+
+        // ---------------------------------------------------------------------
+        // J. INVISIBLE NAVIGATION WAYPOINTS (double-tap any floor/deck/stair/patio to stand there at 5.5' eye height)
+        // ---------------------------------------------------------------------
+        function addNavDot(x, y, z, label) {
+          const tp = xformPt([x, y, z]);
+          navDots.push({ x: tp[0], y: tp[1], z: tp[2], label });
+        }
+        // Second Floor (y = 9.0): Living, Dining, Kitchen, Hall, Bath, Primary Bed, Bed 2
+        for (const lx of [26.0, 31.0, 36.0]) for (const lz of [-9.5, -5.5, -2.5]) addNavDot(lx, yUp, lz, 'Living Room');
+        for (const lx of [30.5, 34.0, 37.0]) for (const lz of [2.5, 6.0, 9.5]) addNavDot(lx, yUp, lz, 'Dining Area');
+        for (const lx of [19.5, 22.5, 26.0]) for (const lz of [3.5, 6.5, 8.5]) addNavDot(lx, yUp, lz, 'Kitchen');
+        addNavDot(15.0, yUp, -5.5, 'Top of Stairs / Upper Hall');
+        addNavDot(14.0, yUp, -1.5, 'Upper Hallway');
+        addNavDot(12.8, yUp,  6.5, 'Upper Bathroom');
+        for (const lx of [2.5, 6.5, 9.8]) for (const lz of [4.0, 7.5, 10.0]) addNavDot(lx, yUp, lz, 'Primary Bedroom (SW)');
+        for (const lx of [2.5, 6.5, 9.8]) for (const lz of [-9.5, -6.5, -3.5]) addNavDot(lx, yUp, lz, 'Bedroom 2 (NW)');
+        // First Floor (y = 0.2): Foyer, Garage, Guest Suite, Kitchenette, Lower Bath
+        for (const lx of [24.0, 29.0, 34.0, 38.0]) addNavDot(lx, yLo, -7.2, 'Entry Foyer');
+        for (const lx of [23.0, 29.0, 35.0]) for (const lz of [1.0, 5.5, 9.5]) addNavDot(lx, yLo, lz, '1-Car Garage');
+        for (const lx of [3.0, 7.5, 12.0]) for (const lz of [-9.0, -5.5, -2.0]) addNavDot(lx, yLo, lz, 'Lower Guest Suite');
+        for (const lx of [4.5, 7.8]) for (const lz of [3.0, 7.5]) addNavDot(lx, yLo, lz, 'Lower Kitchenette');
+        addNavDot(12.2, yLo, 7.8, 'Lower Bathroom');
+        // Interior Stairs (gradual rise)
+        for (let i = 0; i < 6; i++) addNavDot(23.5 - i * 1.4, yLo + (i + 1) * 1.35, -10.3, 'Interior Stairs');
+        // Upper Deck, Exterior Stairs, Lower Deck, Veg Garden Patio, Rear Flagstone Patio, Driveway
+        for (const lx of [uDeckX0 + 2.0, rearX - 2.5]) for (const lz of [-9.0, -4.5, 0.5]) addNavDot(lx, 8.85, lz, 'Upper Deck');
+        for (let i = 0; i < 5; i++) addNavDot(uDeckX0 - 1.5 - i * 2.5, 8.0 - i * 1.5, 5.5, 'Exterior Deck Stairs');
+        for (const lx of [-22.0, -16.0, -10.0, -4.0]) for (const lz of [-8.0, -2.0, 4.0, 9.0]) addNavDot(lx, 0.85, lz, 'Lower Redwood Deck');
+        for (const lx of [-42.0, -35.0, -28.0]) for (const lz of [-6.0, 0.0, 5.5]) addNavDot(lx, 0.22, lz, 'Vegetable Garden Patio');
+        for (const lx of [-60.0, -54.0, -49.0]) for (const lz of [-7.0, 0.0, 7.0]) addNavDot(lx, 2.4, lz, 'Rear Flagstone Patio');
+        for (const lx of [43.0, 48.0, 52.0]) for (const lz of [-7.0, 0.0, 7.0]) addNavDot(lx, 0.02, lz, '44th Ave Driveway / Sidewalk');
+        if (isRoofDeck) {
+          for (const lx of [6.0, 14.0, 22.0]) for (const lz of [-6.0, 0.0, 6.0]) addNavDot(lx, yRoof + 0.45, lz, 'Option A — Ocean-View Roof Deck');
         }
 
         // Upload all batches to GPU buffers
@@ -2501,8 +2541,8 @@
         if (keysDown.has('KeyD') || keysDown.has('ArrowRight') || activeMoveBtn === 'right') { dx -= rx; dz -= rz; }
         const len = Math.hypot(dx, dz);
         if (len > 0) {
-          state.fpPos[0] = Math.max(-64, Math.min(95, state.fpPos[0] + (dx / len) * speed));
-          state.fpPos[2] = Math.max(-35, Math.min(14, state.fpPos[2] + (dz / len) * speed));
+          state.fpPos[0] = Math.max(-68, Math.min(72, state.fpPos[0] + (dx / len) * speed));
+          state.fpPos[2] = Math.max(-36, Math.min(36, state.fpPos[2] + (dz / len) * speed));
         }
       }
 
@@ -4587,8 +4627,8 @@
                 const scale = 0.045;
                 const fx = Math.sin(state.fpYaw), fz = Math.cos(state.fpYaw);
                 const rx = Math.cos(state.fpYaw), rz = -Math.sin(state.fpYaw);
-                state.fpPos[0] = Math.max(-64, Math.min(95, state.fpPos[0] + (mdx * rx + mdy * fx) * scale));
-                state.fpPos[2] = Math.max(-35, Math.min(14, state.fpPos[2] + (mdx * rz + mdy * fz) * scale));
+                state.fpPos[0] = Math.max(-68, Math.min(72, state.fpPos[0] + (mdx * rx + mdy * fx) * scale));
+                state.fpPos[2] = Math.max(-36, Math.min(36, state.fpPos[2] + (mdx * rz + mdy * fz) * scale));
               }
               prevPinchMid = mid;
             }
@@ -4616,8 +4656,8 @@
               const scale = 0.045;
               const fx = Math.sin(state.fpYaw), fz = Math.cos(state.fpYaw);
               const rx = Math.cos(state.fpYaw), rz = -Math.sin(state.fpYaw);
-              state.fpPos[0] = Math.max(-64, Math.min(95, state.fpPos[0] + (dx * rx + dy * fx) * scale));
-              state.fpPos[2] = Math.max(-35, Math.min(14, state.fpPos[2] + (dx * rz + dy * fz) * scale));
+              state.fpPos[0] = Math.max(-68, Math.min(72, state.fpPos[0] + (dx * rx + dy * fx) * scale));
+              state.fpPos[2] = Math.max(-36, Math.min(36, state.fpPos[2] + (dx * rz + dy * fz) * scale));
             } else {
               // Inside 360° look-around (drag-scene style matching exterior)
               state.fpYaw += dx * 0.0055;
@@ -4687,8 +4727,8 @@
             const scale = 0.035;
             const fx = Math.sin(state.fpYaw), fz = Math.cos(state.fpYaw);
             const rx = Math.cos(state.fpYaw), rz = -Math.sin(state.fpYaw);
-            state.fpPos[0] = Math.max(-64, Math.min(95, state.fpPos[0] - (wx * rx + wy * fx) * scale));
-            state.fpPos[2] = Math.max(-35, Math.min(14, state.fpPos[2] - (wx * rz + wy * fz) * scale));
+            state.fpPos[0] = Math.max(-68, Math.min(72, state.fpPos[0] - (wx * rx + wy * fx) * scale));
+            state.fpPos[2] = Math.max(-36, Math.min(36, state.fpPos[2] - (wx * rz + wy * fz) * scale));
           }
         }
       }, { passive: false });
