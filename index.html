@@ -1926,12 +1926,17 @@
         // C4. WEST GARDEN / OCEAN-VIEW REAR FACADE (Coastal Sage-Gray Siding + Crisp White Trim!)
         setPart('EXT-WALL-WEST', 'West Garden Facade (Coastal Sage-Gray Horizontal Siding)');
         if (!isRearExp) {
-          // 2nd Floor West: Bedroom 2 (NW, z=-12..0) French Doors to Upper Deck; Primary Bed (SW, z=0..12) Ocean-View Window
+          // 2nd Floor West (exact photo 27):
+          //   - North-West Bedroom (z=-12..0): Wide 3-section ocean-view window overlooking Upper Deck
+          //   - South-West Primary Bedroom (z=0..12): Glass patio doors opening directly onto Upper Deck & stairs!
           addWallWithOpenings(bRearSiding, bIntWall, 'X', 0.0, -12.5, 12.5, yUp, yRoof, 0.55, [
-            { u0: -9.8, u1: -6.8, v0: yUp, v1: 16.4, type: 'french_door', code: 'DOOR-UDECK-N', label: 'Bedroom 2 French Door to Upper Deck (North Leaf)' },
-            { u0: -6.8, u1: -3.8, v0: yUp, v1: 16.4, type: 'french_door', code: 'DOOR-UDECK-S', label: 'Bedroom 2 French Door to Upper Deck (South Leaf)' },
-            { u0:  2.2, u1: 10.2, v0: 11.2, v1: 16.8, type: 'window', mullionV: true, mullionH: 0.25, frameBatch: bWhiteTrim, mullionBatch: bWhiteTrim, code: 'WIN-PRIMARY-OCEAN', label: 'Primary Bedroom Ocean-View Window (SW)' }
+            { u0: -10.5, u1: -2.2, v0: 11.2, v1: 16.8, type: 'window', mullionV: false, mullionH: 0.25, frameBatch: bWhiteTrim, mullionBatch: bWhiteTrim, code: 'WIN-BED2-OCEAN', label: 'NW Bedroom 3-Section Ocean-View Window' },
+            { u0:  3.6,  u1:  6.6, v0: yUp,  v1: 16.4, type: 'french_door', code: 'DOOR-SW-DECK-N', label: 'SW Bedroom Glass Door to Upper Deck (North Leaf — Click to Open)' },
+            { u0:  6.6,  u1:  9.6, v0: yUp,  v1: 16.4, type: 'french_door', code: 'DOOR-SW-DECK-S', label: 'SW Bedroom Glass Door to Upper Deck (South Leaf — Click to Open)' }
           ]);
+          // Flanking vertical mullions on NW 3-section window (photo 27)
+          addBox(bWhiteTrim, 0.15, 11.4, -8.4, 0.35, 16.6, -8.2, 2.0, false);
+          addBox(bWhiteTrim, 0.15, 11.4, -4.4, 0.35, 16.6, -4.2, 2.0, false);
         } else {
           addWallWithOpenings(bRearSiding, bIntWall, 'X', rearX, -12.5, 12.5, yUp, yRoof, 0.55, [
             { u0: -10.8, u1: -1.2, v0: 9.2, v1: 17.2, type: 'window', mullionV: true, mullionH: 0.80, frameBatch: bBlackTrim, mullionBatch: bBlackTrim, code: 'WIN-EXP-BED2', label: 'Option B — NW Floor-to-Ceiling Ocean Glass' },
@@ -2072,41 +2077,103 @@
         // ---------------------------------------------------------------------
         // F. THREE-LEVEL BACKYARD (EXACT 2020 FLOOR PLAN & PHOTOS 22-28!)
         // ---------------------------------------------------------------------
-        // F1. UPPER REDWOOD DECK (North half: x = rearX-8.5..rearX, z = -12.2..+3.5, y = 8.8)
-        const uDeckX0 = isRearExp ? -16.5 : -8.5;
+        // F1. UPPER REDWOOD DECK, MIDDLE SUPPORT BEAM & ARCHITECTURAL STRINGER STAIRS (Exact Photos 26 & 27!)
+        const uDeckX0 = isRearExp ? -14.5 : -6.5;   // Main upper deck west edge (photo 27)
+        const stLandX0 = isRearExp ? -16.5 : -8.5;  // Slightly projecting stair-top landing in front of SW door
         setPart('EXT-UPPER-DECK', 'Upper Redwood Deck w/ Built-In Bench & Picket Railing');
-        addBox(bDeck, uDeckX0, 8.35, -12.2, rearX, 8.85, 3.5, 5.0, true);
-        // Support posts
-        for (const pz of [-11.8, -4.0, 3.2]) {
-          addBox(bWoodBeam, uDeckX0 + 0.3, 0.8, pz - 0.25, uDeckX0 + 0.8, 8.35, pz + 0.25, 3.0, true);
+        // Main Upper Deck platform (z = -12.2..+4.2) + SW Stair Landing (z = +4.2..+9.6)
+        addBox(bDeck, uDeckX0,  8.25, -12.2, rearX, 8.85, 4.2, 5.0, true);
+        addBox(bDeck, stLandX0, 8.25,   4.2, rearX, 8.85, 9.6, 5.0, true);
+        // Heavy horizontal rim/fascia support beam across the underside of the deck & stair connection
+        setPart('EXT-DECK-BEAM', 'Upper Deck Rim Beam & Middle Support Post (Deck-to-Stair Connection)');
+        addBox(bWoodBeam, uDeckX0 - 0.1, 7.65, -12.2, uDeckX0 + 0.55, 8.35, 9.6, 4.0, true);
+        // Vertical 6x6 redwood support posts: North corner, MIDDLE post right at deck-to-stair connection (z=4.2!), and South landing post
+        addBox(bWoodBeam, uDeckX0 + 0.05, 0.85, -12.1, uDeckX0 + 0.60, 8.25, -11.55, 3.0, true); // North corner post
+        addBox(bWoodBeam, uDeckX0 + 0.05, 0.85,   3.9, uDeckX0 + 0.65, 8.25,   4.50, 3.0, true); // MIDDLE beam/post at deck-stair junction!
+        addBox(bWoodBeam, stLandX0 + 0.1, 0.85,   9.0, stLandX0 + 0.65, 8.25,  9.55, 3.0, true); // South landing post
+        addBox(bWoodBeam, uDeckX0 + 0.05, 7.65,   3.9, stLandX0 + 0.65, 8.35,  4.50, 3.0, true); // Tie beam between deck & stair landing
+
+        // Built-in wooden bench along house wall under NW window (photo 22/27)
+        setPart('EXT-UPPER-DECK', 'Upper Redwood Deck w/ Built-In Bench & Picket Railing');
+        addBox(bDeck, rearX - 2.0, 8.85, -11.6, rearX - 0.1, 10.35, -2.5, 3.0, true);
+
+        // Upper Deck Newel Posts, Top/Bottom Rails & Pickets (West edge z=-12.2..+4.2, North edge, and landing side z=+4.2..+5.2)
+        for (const [nx, nz] of [[uDeckX0, -12.0], [uDeckX0, -4.0], [uDeckX0, 4.2], [stLandX0, 4.2], [stLandX0, 5.2], [stLandX0, 9.4], [rearX - 0.25, 9.4]]) {
+          addBox(bWoodBeam, nx - 0.16, 8.85, nz - 0.16, nx + 0.16, 12.15, nz + 0.16, 2.0, true);
         }
-        // Built-in wooden bench along house wall (exact photo 22 & floor plan!)
-        addBox(bDeck, rearX - 2.0, 8.85, -11.6, rearX - 0.1, 10.35, -3.5, 3.0, true);
-        // Picket railing along West & North edges of Upper Deck
-        addBox(bWoodBeam, uDeckX0, 11.8, -12.2, uDeckX0 + 0.28, 12.05, 3.5, 3.0, true);
-        addBox(bWoodBeam, uDeckX0, 11.8, -12.2, rearX, 12.05, -11.92, 3.0, true);
-        for (let z = -11.8; z <= 3.2; z += 0.9) {
-          addBox(bWoodBeam, uDeckX0 + 0.08, 8.85, z - 0.05, uDeckX0 + 0.20, 11.8, z + 0.05, 2.0, false);
+        // Main West railing (z = -12.2..+4.2)
+        addBox(bWoodBeam, uDeckX0 - 0.14, 11.85, -12.2, uDeckX0 + 0.14, 12.10, 4.2, 3.0, true);
+        addBox(bWoodBeam, uDeckX0 - 0.10,  9.20, -12.2, uDeckX0 + 0.10,  9.40, 4.2, 3.0, false);
+        for (let z = -11.6; z <= 3.8; z += 0.65) {
+          addBox(bWoodBeam, uDeckX0 - 0.06, 9.35, z - 0.05, uDeckX0 + 0.06, 11.85, z + 0.05, 2.0, false);
         }
-        // Exterior wooden staircase descending straight WEST on south side of upper deck (z = +3.5..+7.8, photos 24/26/27!)
-        setPart('EXT-DECK-STAIRS', 'Exterior Redwood Staircase (Upper Deck to Lower Deck)');
-        for (let i = 0; i < 12; i++) {
-          const sx1 = uDeckX0 - i * 1.15;
-          const sx0 = sx1 - 1.15;
-          const sy = 8.85 - (i + 1) * (8.05 / 12);
-          addBox(bDeck, sx0, sy - 0.22, 3.5, sx1, sy, 7.6, 3.0, true);
-          // Stair handrail posts
-          if (i % 3 === 0) {
-            addBox(bWoodBeam, sx0, sy, 3.5, sx0 + 0.2, sy + 3.0, 3.7, 2.0, false);
-            addBox(bWoodBeam, sx0, sy, 7.4, sx0 + 0.2, sy + 3.0, 7.6, 2.0, false);
-          }
+        // Landing short return rail along z = +4.2 (connecting main deck to stair head) & South landing rail (z = +9.4)
+        addBox(bWoodBeam, stLandX0, 11.85, 4.08, uDeckX0, 12.10, 4.32, 3.0, true);
+        addBox(bWoodBeam, stLandX0, 11.85, 9.28, rearX,   12.10, 9.52, 3.0, true);
+        addBox(bWoodBeam, stLandX0,  9.20, 9.32, rearX,    9.40, 9.48, 3.0, false);
+        for (let x = stLandX0 + 0.5; x <= rearX - 0.5; x += 0.65) {
+          addBox(bWoodBeam, x - 0.05, 9.35, 9.35, x + 0.05, 11.85, 9.45, 2.0, false);
         }
 
-        // F2. LOWER REDWOOD DECK (Full width: x = -25.0..0.0, z = -12.2..+12.2, y = 0.8 — photos 23/24/27!)
+        // Architectural Exterior Redwood Staircase (Sloped Stringers, 12 Treads, Newel Posts, Continuous Sloped Handrails & Pickets!)
+        setPart('EXT-DECK-STAIRS', 'Exterior Redwood Staircase (Sloped Stringers, Treads & Picket Railings)');
+        const stTopX = stLandX0;
+        const stBotX = stLandX0 - 12.6;
+        const stTopY = 8.85;
+        const stBotY = 0.85;
+        const stZ0 = 5.2, stZ1 = 9.4;
+
+        // Helper for a clean sloped 3D beam from (xA, yA) to (xB, yB) with vertical thickness h and Z range [za, zb]
+        function addSlopedBeam(batch, xA, yA, xB, yB, h, za, zb) {
+          // Outer & inner faces (vertical sides)
+          addQuad(batch, [xA, yA, za], [xB, yB, za], [xB, yB + h, za], [xA, yA + h, za], 4.0, true);
+          addQuad(batch, [xB, yB, zb], [xA, yA, zb], [xA, yA + h, zb], [xB, yB + h, zb], 4.0, true);
+          // Top & bottom faces
+          addQuad(batch, [xA, yA + h, za], [xB, yB + h, za], [xB, yB + h, zb], [xA, yA + h, zb], 4.0, true);
+          addQuad(batch, [xB, yB, za], [xA, yA, za], [xA, yA, zb], [xB, yB, zb], 4.0, false);
+        }
+
+        // Two heavy sloped stair stringers (North z=5.2..5.5, South z=9.1..9.4)
+        addSlopedBeam(bWoodBeam, stTopX, stTopY - 1.05, stBotX, stBotY - 0.05, 1.05, stZ0, stZ0 + 0.30);
+        addSlopedBeam(bWoodBeam, stTopX, stTopY - 1.05, stBotX, stBotY - 0.05, 1.05, stZ1 - 0.30, stZ1);
+
+        // 12 solid wooden treads seated cleanly between the stringers
+        const nExtSteps = 12;
+        for (let i = 0; i < nExtSteps; i++) {
+          const t0 = i / nExtSteps;
+          const t1 = (i + 1) / nExtSteps;
+          const sx1 = stTopX + (stBotX - stTopX) * t0;
+          const sx0 = stTopX + (stBotX - stTopX) * t1 - 0.12; // subtle nosing overlap
+          const sy  = stTopY + (stBotY - stTopY) * t1;
+          addBox(bDeck, sx0, sy - 0.18, stZ0 + 0.28, sx1, sy, stZ1 - 0.28, 3.0, true);
+        }
+
+        // Bottom newel posts (anchoring stairs to Lower Deck)
+        addBox(bWoodBeam, stBotX - 0.18, stBotY, stZ0 - 0.04, stBotX + 0.18, stBotY + 3.4, stZ0 + 0.32, 2.0, true);
+        addBox(bWoodBeam, stBotX - 0.18, stBotY, stZ1 - 0.32, stBotX + 0.18, stBotY + 3.4, stZ1 + 0.04, 2.0, true);
+
+        // Continuous sloped top handrails & bottom rails on BOTH sides of the staircase
+        addSlopedBeam(bWoodBeam, stTopX, stTopY + 3.00, stBotX, stBotY + 3.00, 0.24, stZ0 - 0.02, stZ0 + 0.28);
+        addSlopedBeam(bWoodBeam, stTopX, stTopY + 3.00, stBotX, stBotY + 3.00, 0.24, stZ1 - 0.28, stZ1 + 0.02);
+        addSlopedBeam(bWoodBeam, stTopX, stTopY + 0.35, stBotX, stBotY + 0.35, 0.18, stZ0 + 0.04, stZ0 + 0.22);
+        addSlopedBeam(bWoodBeam, stTopX, stTopY + 0.35, stBotX, stBotY + 0.35, 0.18, stZ1 - 0.22, stZ1 - 0.04);
+
+        // Evenly spaced vertical stair balusters/pickets on both railings
+        const nPickets = 18;
+        for (let i = 1; i < nPickets; i++) {
+          const t = i / nPickets;
+          const px = stTopX + (stBotX - stTopX) * t;
+          const py = stTopY + (stBotY - stTopY) * t;
+          addBox(bWoodBeam, px - 0.05, py + 0.42, stZ0 + 0.08, px + 0.05, py + 3.02, stZ0 + 0.18, 2.0, false);
+          addBox(bWoodBeam, px - 0.05, py + 0.42, stZ1 - 0.18, px + 0.05, py + 3.02, stZ1 - 0.08, 2.0, false);
+        }
+
+        // F2. LOWER REDWOOD DECK (Full width: x = -25.0..0.0, z = -12.2..+12.2, y = 0.85 — photos 23/24/27!)
         setPart('EXT-LOWER-DECK', 'Lower Full-Width Redwood Deck (Dining & Sun Loungers)');
         addBox(bDeck, -25.0, 0.0, -12.3, 0.0, 0.85, 12.3, 5.5, true);
-        // Steps down from Lower Deck (South side) to Vegetable Garden Paver Patio
-        addBox(bDeck, -26.8, 0.22, 2.5, -25.0, 0.55, 8.5, 4.0, true);
+        // Full-width timber steps down from Lower Deck to Vegetable Garden Paver Patio (photo 27!)
+        addBox(bDeck, -26.4, 0.22, -12.2, -25.0, 0.56, 12.2, 5.0, true);
+        addBox(bDeck, -27.6, 0.22, -12.2, -26.4, 0.36, 12.2, 5.0, true);
 
         // F3. MIDDLE LEVEL — VEGETABLE GARDEN & TERRACOTTA PAVER PATIO (x = -46.0..-25.0, y = 0.2 — photos 23/25/26!)
         setPart('EXT-VEG-PATIO', 'Terracotta Paver Patio & Raised Vegetable/Herb Garden');
@@ -2258,10 +2325,10 @@
           for (const [cx, cz] of [[-18.2,-6.0],[-11.8,-6.0],[-16.6,-9.2],[-13.4,-9.2],[-16.6,-2.8],[-13.4,-2.8]]) {
             addBox(bButcher, cx - 0.75, 0.85, cz - 0.75, cx + 0.75, 2.35, cz + 0.75, 2.0, true);
           }
-          // Two woven chaise loungers with cream cushions (clear of exterior stairs, photo 23/24)
-          for (const [lx0, lx1, lz] of [[-18.0, -12.0, 0.2], [-14.0, -8.0, 8.6]]) {
-            addBox(bWoodBeam, lx0, 0.85, lz, lx1, 1.85, lz + 2.5, 3.0, true);
-            addBox(bCreamUph, lx0 + 0.2, 1.85, lz + 0.15, lx1 - 0.2, 2.25, lz + 2.35, 3.0, true);
+          // Two woven chaise loungers with cream cushions (clear of exterior stairs, photo 26/27)
+          for (const [lx0, lx1, lz] of [[-13.5, -7.8, -0.2], [-15.5, -9.8, 2.8]]) {
+            addBox(bWoodBeam, lx0, 0.85, lz, lx1, 1.85, lz + 2.3, 3.0, true);
+            addBox(bCreamUph, lx0 + 0.2, 1.85, lz + 0.15, lx1 - 0.2, 2.25, lz + 2.15, 3.0, true);
           }
           // Rear Patio Charcoal L-Sectional Sofa with Teal Pillows (Photo 28!)
           setPart('FURN-REAR-PATIO', 'Rear Patio — Charcoal Outdoor L-Sectional Sofa w/ Teal Pillows');
@@ -2337,8 +2404,8 @@
         // Interior Stairs (gradual rise)
         for (let i = 0; i < 6; i++) addNavDot(23.5 - i * 1.4, yLo + (i + 1) * 1.35, -10.3, 'Interior Stairs');
         // Upper Deck, Exterior Stairs, Lower Deck, Veg Garden Patio, Rear Flagstone Patio, Driveway
-        for (const lx of [uDeckX0 + 2.0, rearX - 2.5]) for (const lz of [-9.0, -4.5, 0.5]) addNavDot(lx, 8.85, lz, 'Upper Deck');
-        for (let i = 0; i < 5; i++) addNavDot(uDeckX0 - 1.5 - i * 2.5, 8.0 - i * 1.5, 5.5, 'Exterior Deck Stairs');
+        for (const lx of [uDeckX0 + 2.0, rearX - 2.2]) for (const lz of [-9.0, -4.5, 0.5, 6.8]) addNavDot(lx, 8.85, lz, 'Upper Deck');
+        for (let i = 0; i < 6; i++) addNavDot(stLandX0 - 1.5 - i * 2.1, 8.2 - i * 1.35, 7.3, 'Exterior Deck Stairs');
         for (const lx of [-22.0, -16.0, -10.0, -4.0]) for (const lz of [-8.0, -2.0, 4.0, 9.0]) addNavDot(lx, 0.85, lz, 'Lower Redwood Deck');
         for (const lx of [-42.0, -35.0, -28.0]) for (const lz of [-6.0, 0.0, 5.5]) addNavDot(lx, 0.22, lz, 'Vegetable Garden Patio');
         for (const lx of [-60.0, -54.0, -49.0]) for (const lz of [-7.0, 0.0, 7.0]) addNavDot(lx, 2.4, lz, 'Rear Flagstone Patio');
