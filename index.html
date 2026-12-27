@@ -269,6 +269,7 @@
                 <span>Show 3D Change Pins</span>
               </label>
               <div class="w95-sep"></div>
+              <div class="w95-item" data-action="open-sheet">Google Sheet — Change Log ↗</div>
               <div class="w95-item" data-action="open-sync-settings">Sheet Webhook Setup...</div>
             </div>
           </div>
@@ -496,6 +497,7 @@
             <button id="cl-clear-done-pins-btn" class="hidden px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">✓ Clear Checkmarks</button>
             <button id="cl-sync-btn" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 text-black font-semibold hover:opacity-90">Sync Queued (<span id="cl-sync-count">0</span>)</button>
             <button id="cl-export-btn" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">Export CSV</button>
+            <a id="cl-sheet-link" href="https://docs.google.com/spreadsheets/d/1Y0OGs37aYg491-2h7KT5ISewcoANsB4hO5u3Rk5FbVQ/edit" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 font-medium hover:bg-emerald-600/30">Open Sheet ↗</a>
             <button id="cl-setup-toggle-btn" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90">Webhook Setup</button>
           </div>
         </div>
@@ -3076,8 +3078,8 @@
       // =========================================================================
       // 7C. ACCESS ROLES (GUEST DEFAULT / RAUL & JESS EDITORS), NOTES & SHEET SYNC
       // =========================================================================
-      const CHANGE_SHEET_ID = '';
-      const CHANGE_SHEET_URL = '';
+      const CHANGE_SHEET_ID = '1Y0OGs37aYg491-2h7KT5ISewcoANsB4hO5u3Rk5FbVQ';
+      const CHANGE_SHEET_URL = `https://docs.google.com/spreadsheets/d/${CHANGE_SHEET_ID}/edit`;
       const LIVE_APP_BASE_URL = 'https://raulsananes.github.io/2047-44th/';
       const DEFAULT_WEBHOOK_URL = '';
       const AUTH_STORAGE_KEY = 's44th_auth_v1';
@@ -3140,7 +3142,7 @@
       }
 
       const CODE_GS_TEMPLATE = [
-        "const PHOTO_FOLDER_ID = '';",
+        "const PHOTO_FOLDER_ID = '1gHf6AJDV9bBeMHq13yDOKH5YMbDYTux9';",
         "const EDITOR_HASHES = {",
         "  '8540ef429a47de3733d2005bf0a703bc771a48838070724b8af9695cc614d3b3': 'Raul',",
         "  '3e1c7acc5b2822f499fd36933f93d05c6f8fdec7f110394c151aa7cda1263b93': 'Jess'",
@@ -4887,6 +4889,8 @@
             permitModal.classList.remove('hidden');
           } else if (action === 'open-changelog') {
             if (isEditor()) openChangelogModal('list');
+          } else if (action === 'open-sheet') {
+            if (isEditor() && CHANGE_SHEET_URL) window.open(CHANGE_SHEET_URL, '_blank', 'noopener');
           } else if (action === 'open-sync-settings') {
             if (isEditor()) openChangelogModal('setup');
           } else if (action === 'editor-access' || action === 'switch-user') {
